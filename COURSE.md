@@ -114,11 +114,23 @@ flowchart TD
 
 ## 5. Models & Quota Control
 
-- **Gemini 4 Hydrogen:** Fast, everyday work, scripts, and scheduled automations (Free on all plans).
-- **Gemini 4 Neon:** Daily coding driver (up to 512K context in Antigravity). Leave thinking at `Medium` or `High`; cranking to `Extra` (`xhigh`) on normal edits burns quota without better output.
-- **Gemini 4 Carbon:** Slowest, deepest reasoning for hard architecture or science tasks.
-- **Claude Sonnet 5.5 & Opus 5.5:** Included inside paid Pro/Ultra plans. Ideal for cross-model verification.
-- Check **View Usage** inside the model selector (highlights quotas at 20% or below). Models can be switched mid-turn (`v2.35.2`) to prep your next `/btw` or follow-up.
+I use **Gemini 4 Neon** for almost everything, but one of Antigravity's best features is that you are not locked into one model family. **Claude Sonnet 5.5 and Claude Opus 5.5 (thinking)** are included right inside the same paid Google AI Pro or Ultra plan alongside Gemini.
+
+| Model | Best For | Thinking Levels / Notes | Plan Availability |
+|---|---|---|---|
+| **Gemini 4 Neon** *(default)* | Daily coding driver: repo-level edits, refactoring, debugging, agent loops | `Low`, `Medium` (default), `High`, `Extra` (`xhigh`); up to 512K context | Paid Pro, Ultra, Enterprise |
+| **Gemini 4 Hydrogen** | Fast everyday work, boilerplate, tests, scheduled automations, Orchestrator executor | `Low`, `Medium`, `High`, `Extra` | **All plans (including Free)** |
+| **Gemini 4 Carbon** | Hardest multi-step architecture, deep math, or scientific reasoning (slowest) | `Low`, `Medium`, `High` | Paid Pro, Ultra, Enterprise |
+| **Claude Sonnet 5.5 (thinking)** | Fast Anthropic alternative inside Antigravity; Orchestrator executor option | Thinking enabled | **Non-trial paid Pro**, Ultra, Enterprise |
+| **Claude Opus 5.5 (thinking)** | Second opinions, hard architecture reviews, cross-model `/swarm` `@verifier` | Thinking enabled; Orchestrator planner option | **Non-trial paid Pro**, Ultra, Enterprise |
+| **Orchestrator** | Pairs a frontier planner (Neon, Carbon, or Opus 5.5) with a fast executor (Hydrogen, Neon, or Sonnet 5.5) in one turn | Configurable under `Settings -> Models -> Orchestrator Settings` | Paid Pro, Ultra, Enterprise (Enterprise fixed to Carbon + Hydrogen) |
+| **Nano Banana 2** *(built-in)* | UI mockups, hero images, and architecture diagrams (`generate_image`) | Auto-invoked when you ask for visuals (not in model picker) | Built-in |
+
+**Quota rules worth knowing:**
+- **Do not leave thinking on `Extra` (`xhigh`)** for routine edits: it thinks in loops and burns your 5-hour quota faster without better results. Leave Neon on `Medium` or `High` for day-to-day work.
+- **Cross-model superpower:** Build with Gemini 4 Neon, then switch to **Claude Opus 5.5** (or pin `@verifier` to Opus 5.5 in `/swarm`) to get an independent audit from a different model family without paying for a second subscription.
+- **View Usage panel:** Open from the model selector; highlights any model quota at 20% or below.
+- **Switch models mid-turn (`v2.35.2`):** The picker stays unlocked while a turn runs so you can pick a different model for your next `/btw` side question or follow-up.
 
 ---
 
