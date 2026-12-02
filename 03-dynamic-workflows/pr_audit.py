@@ -1,8 +1,8 @@
 """Dynamic Workflow: Parallel Per-File Pre-PR Diff Audit on Flash.
 
 Run inside Antigravity App or CLI:
-    /run-workflow Run workflows/pr_audit.py
-    /run-workflow Run workflows/pr_audit.py with base="main"
+    /run-workflow Run 03-dynamic-workflows/pr_audit.py
+    /run-workflow Run 03-dynamic-workflows/pr_audit.py with base="main"
 """
 
 base = args.get("base", "main")

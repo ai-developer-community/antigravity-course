@@ -1,7 +1,7 @@
 """Dynamic Workflow: Plan -> Implement -> 3-Way Parallel Flash Review -> Fix Loop.
 
 Run inside Antigravity App or CLI:
-    /run-workflow Run workflows/build_loop.py with task="Describe your change"
+    /run-workflow Run 03-dynamic-workflows/build_loop.py with task="Describe your change"
 """
 
 task = args.get("task", "Implement the requested change")
