@@ -22,7 +22,7 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 11. [Dynamic Workflows (`/run-workflow`)](#11-dynamic-workflows-run-workflow)
 12. [Multi-Agent Architecture: Swarm, Cross-Project Workers, Boost & Teamwork](#12-multi-agent-architecture)
 13. [`AGENTS.md`, Rules, `/learn` & JSON Hooks](#13-agentsmd-rules-learn--json-hooks)
-14. [Phone Access, Remote Agents, Sidecars & CLI (`agy`)](#14-phone-access-remote-agents-sidecars--cli)
+14. [Phone Access, Remote Agents, Sidecars & CLI (`agy`)](#14-phone-access-remote-agents-sidecars--cli-agy)
 15. [Antigravity Python SDK vs Google ADK](#15-antigravity-python-sdk-vs-google-adk)
 16. [The Honest Verdict: Antigravity vs Claude Code](#16-the-honest-verdict-antigravity-vs-claude-code)
 
@@ -285,12 +285,42 @@ flowchart TD
 ```
 
 ### Swarm (`/swarm`) + Cross-Model Verification
-- Works on **all plans, including Free**.
-- Coordinator splits work across named workers + `@verifier` + `@monitor` on a shared Board (plus Graph replay tab). Idle workers sleep at zero tokens.
-- **Developer power move:** Pin `@verifier` to a different model family:
-  ```text
-  /swarm Add tests for module A and module B. Run @verifier on Claude Opus 5.5 to audit both diffs and run the test suite.
-  ```
+
+Swarm turns your current thread into a **Coordinator** that splits a task across named parallel workers, a dedicated `@verifier`, and a `@monitor` watchdog, all talking publicly on one shared message board.
+
+```mermaid
+flowchart LR
+    Coord["Coordinator (Your Thread)"]
+    Board["Shared Message Board (@mentions)"]
+    W1["@api-worker (Neon)"]
+    W2["@ui-worker (Neon)"]
+    Ver["@verifier (Claude Opus 5.5)"]
+    Mon["@monitor (Stall Watchdog)"]
+
+    Coord -- "public briefs" --> Board
+    Board <--> W1
+    Board <--> W2
+    Board <--> Ver
+    Mon -. "wakes only if stalled" .-> Board
+    Ver -- "diff audit + tests" --> Coord
+```
+
+**How it works under the covers:**
+- **Available on all plans, including Free** (both App and CLI).
+- **Idle workers sleep at zero token cost:** Waiting workers or a waiting coordinator consume nothing until another member `@mentions` them on the board.
+- **Isolated working copies:** When multiple workers edit or build at the same time, the coordinator can give each worker its own isolated working copy so edits do not collide.
+- **Visual inspection:** Open the **Swarm** side panel for **Board** (live Slack-style feed), **Members** (click any worker to message it directly), and **Graph** (animated step-by-step replay of who messaged whom). In the CLI, press `Alt + S` or run `/swarm board` for the full-screen TUI board.
+- **Cross-model superpower:** Pin `@verifier` to a different model family so Claude Opus 5.5 audits Gemini 4 Neon's diffs before you ever look at them.
+
+**Two copy-paste Swarm demos:**
+
+```text
+# 1. Cross-model implementation and verification
+/swarm Add tests for module A and module B. Give each module its own worker, run @verifier on Claude Opus 5.5 to audit both diffs for edge cases, and run the full test suite.
+
+# 2. Parallel read-only codebase investigation
+/swarm Find why our app startup is slow. Spawn three read-only investigators for imports, config loading, and database init, cross-check findings on the board, and return a ranked fix list.
+```
 
 ### Cross-Project Coordinator (Avoid the Mega-Project Trap)
 Do **not** dump N unrelated repos into one Multi-Folder Project (it causes `AGENTS.md` rule bleed into the 20K budget, noisy worktrees across every repo, and wider permission blast radius). Reserve Multi-Folder Projects for 2 to 3 tightly coupled repos (e.g. frontend + backend).
@@ -330,18 +360,31 @@ flowchart LR
 
 ---
 
-## 14. Phone Access, Remote Agents, Sidecars & CLI
+## 14. Phone Access, Remote Agents, Sidecars & CLI (`agy`)
 
+### Phone access & remote execution
 - **Phone PWA:** Open `antigravity.google.com` on your phone -> **Share -> Add to Home Screen** (push notifications).
   - **Remote Control (Mac awake):** Drives your Mac's local repos (`Settings -> Application -> Enable Remote Control`, or CLI `/remote-control` / `agy remote-control start --name "my-mac"`).
   - **Remote Agents (Mac closed, Pro/Ultra):** Runs Neon in Google's cloud attached to GitHub repos and Drive files.
   - **Connect over SSH (`v2.33.0`):** Auto-installs on 64-bit **Linux** hosts (not macOS).
 - **Sidecars (`~/.gemini/config/sidecars/<id>/sidecar.json`):** Managed background daemons that can trigger `agentapi new-conversation` from webhooks, file watchers, or cron schedules (the engine under Automations).
-- **Headless CLI `agy -p`:** Officially permitted in Google's FAQ to call from inside **Claude Code** or shell scripts on your Pro/Ultra plan:
+
+### Antigravity CLI (`agy`)
+Official repo: [github.com/google-antigravity/antigravity-cli](https://github.com/google-antigravity/antigravity-cli)
 
 ```bash
+# Install on macOS / Linux
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# Launch interactive TUI
+agy
+
+# Headless mode (officially permitted from Claude Code or scripts on Pro/Ultra)
 agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestrator (Neon)"
 ```
+
+- Runs the **exact same core agent engine** as the desktop App, syncing plugins, skills, and permissions bidirectionally.
+- Supports **session handoff** between terminal and GUI (`/resume` -> **Other** tab), SSH browser-loop sign-in, `/diff` with inline `C` comments, `/context`, `/swarm board` (`Alt + S`), and multi-agent ergonomics (`Alt + J` teleport to waiting subagent, `Ctrl + K` approve in place).
 
 ---
 
