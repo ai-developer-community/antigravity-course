@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "path": "/Users/yourname/Code/github/yourname/shared-ops/skills",
+      "exclude": ["marketing-only-skill"]
+    }
+  ]
+}
