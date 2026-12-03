@@ -8,6 +8,7 @@ Code, workflows, configs, and visual diagrams from **The best Google Antigravity
 ## Start here
 
 - **[COURSE.md](COURSE.md)** : Complete visual course guide (all 16 modules, Mermaid architecture diagrams, comparisons, and verdict)
+- **[demo.md](demo.md)** : Copy-pasteable on-screen prompts and CLI commands for every live demo in filming order
 
 ## Lesson folders (in video order)
 
