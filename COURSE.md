@@ -1,4 +1,4 @@
-# The Complete Google Antigravity Course (FREE)
+# The best Google Antigravity course in the world (100% FREE)
 
 Companion guide for the video: **"Is Google Antigravity actually worth learning if you already use Claude Code, and how do you use all of it properly?"**
 
@@ -16,7 +16,7 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 5. [Models & Quota Control](#5-models--quota-control)
 6. [Power-User Hotkeys (macOS)](#6-power-user-hotkeys-macos)
 7. [Gemini Live Voice Mode](#7-gemini-live-voice-mode)
-8. [Planning, Orchestrator & Side Questions](#8-planning-orchestrator--side-questions)
+8. [Built-In Slash Commands, Planning, Orchestrator & Side Questions](#8-built-in-slash-commands-planning-orchestrator--side-questions)
 9. [Browser Use: Built-In vs Live Chrome](#9-browser-use-built-in-vs-live-chrome)
 10. [Review Pane, External Tools & MCP Apps](#10-review-pane-external-tools--mcp-apps)
 11. [Dynamic Workflows (`/run-workflow`)](#11-dynamic-workflows-run-workflow)
@@ -30,7 +30,7 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 
 ## 1. What Antigravity Is & The Two Layouts
 
-Google Antigravity is one shared agent runtime exposed across five surfaces that share the same `~/.gemini/config/` plugins, skills, rules, hooks, and MCP servers.
+Google Antigravity is one shared agent runtime exposed across five surfaces. The four interactive surfaces share `~/.gemini/config/` (plugins, skills, rules, hooks, and MCP servers), while the Python SDK embeds the same runtime configured programmatically in Python.
 
 ```mermaid
 flowchart LR
@@ -39,14 +39,30 @@ flowchart LR
     CLI["Antigravity CLI (agy + headless -p)"]
     Ext["IDE Extensions (VS Code, JetBrains, Xcode, Zed)"]
     IDE["Antigravity IDE (Standalone Editor)"]
-    SDK["Python SDK (google-antigravity)"]
+    SDK["Python SDK (google-antigravity, configured in code)"]
 
     Config --> App
     Config --> CLI
     Config --> Ext
     Config --> IDE
-    Config --> SDK
 ```
+
+**Install first:** Install **Antigravity App** (the desktop command center used throughout this course; **Antigravity IDE** is the standalone editor) and the `agy` CLI so plugin import and headless commands work from Section 3 onward:
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+**Claude Code -> Antigravity quick mapping:**
+
+| Claude Code | Antigravity | Key Difference |
+|---|---|---|
+| `~/.claude/` | `~/.gemini/config/` | Shared across App, CLI, IDE Extensions, and IDE |
+| `.claude/` | `.agents/` | Project rules, skills, and hooks |
+| `CLAUDE.md` | `AGENTS.md` / `GEMINI.md` | Repo `CLAUDE.md` is not auto-read; rules walk up only |
+| `.claude/commands/` + `skills/` | `.agents/skills/*/SKILL.md` | Each skill becomes `/<skill-name>` automatically |
+| `--dangerously-skip-permissions` | `Turbo` preset | Turns off terminal sandbox; use `Auto` instead |
+| `claude -p` | `agy -p` | Headless CLI permitted on personal Pro/Ultra plans |
 
 **Software Engineering vs Knowledge Work layout** (`Settings -> General -> Interface Layout`, personal accounts):
 - Exact same agent, models, permissions, skills, and MCP servers under the covers.
@@ -77,9 +93,9 @@ Run this inside any Antigravity chat:
 ```
 
 - Scans `~/.claude.json`, `.mcp.json`, `~/.claude/skills/`, `~/.claude/commands/`, `~/.claude/agents/`, and `~/.claude/CLAUDE.md`.
-- Never edits or deletes `~/.claude/`. Wraps everything into one reversible plugin at `~/.gemini/config/plugins/migrated-settings/`.
+- Never edits or deletes `~/.claude/`. Wraps everything into one reversible global plugin at `~/.gemini/config/plugins/migrated-settings/` (including workspace `.mcp.json` entries).
 - For `~/.claude/plugins/`, run `agy plugin import claude` in the CLI.
-- **Skipped intentionally:** `~/.claude/settings.json` hooks/permissions (different schema), legacy HTTP+SSE MCP servers, and `CLAUDE.md` files over 24 KB.
+- **Three catches to know:** Antigravity does **not** natively read repo-level `CLAUDE.md` (rename or mirror to `AGENTS.md`); migrated MCP plugins with `${VAR}` placeholders start **disabled** until you fill them in; and `~/.claude/settings.json` hooks/permissions (different schema) and legacy HTTP+SSE MCP servers are skipped intentionally (rules over 24 KB are flagged rather than silently truncated).
 
 ---
 
@@ -92,13 +108,13 @@ Run this inside any Antigravity chat:
 | **Request Review** | Off | Always ask | Workspace only |
 | **Default** | On | Allowed in sandbox; ask outside | Workspace + temp dirs |
 | **Auto (Recommended)** | **On** | Allowed in sandbox; safe reversible commands auto-approved outside | Workspace + temp dirs |
-| **Turbo (Danger)** | **Off** | Unrestricted, no prompts | **Full filesystem** |
+| **Turbo (Danger)** | **Off** | Unrestricted, no prompts (like `--dangerously-skip-permissions`) | **Full filesystem** |
 
 ```mermaid
 flowchart TD
     Cmd["Agent runs shell command"] --> InBox{"Fits inside OS Terminal Sandbox?"}
     InBox -- "Yes (workspace + temp, no network)" --> RunSafe["Runs immediately (blocks ~/.ssh, .env, ~/.git-credentials)"]
-    InBox -- "No (needs network or host tool)" --> Mode{"Permission Preset"}
+    InBox -- "No (needs network, sensitive file, or host tool)" --> Mode{"Permission Preset"}
     Mode -- "Default" --> Ask["Pause and ask user"]
     Mode -- "Auto" --> Eval{"Safe and reversible?"}
     Eval -- "Yes" --> RunHost["Runs without prompting"]
@@ -106,9 +122,9 @@ flowchart TD
 ```
 
 **`sandbox-exec` vs Docker:**
-- On macOS, Antigravity uses native `sandbox-exec` (Seatbelt), Linux kernel namespaces, or Windows AppContainer: near-zero startup delay and native access to local toolchains (`git`, `uv`, `node`).
+- On macOS, Antigravity uses native `sandbox-exec` (Seatbelt), Linux kernel namespaces, or Windows AppContainer: near-zero startup delay and native access to local toolchains (`git`, `uv`, `node`). Commands that need network or sensitive paths fall through to your permission preset check rather than silently breaking.
 - Great for **local dev guardrails**, **not** multi-tenant production (shares host kernel, no cgroup resource limits, macOS-only). Use **Docker + seccomp/gVisor** or **microVMs** in production.
-- **Pro tip:** Add `localhost` (without a port) under `Settings -> Browser -> Browser Actuation Rules` so local dev ports stop prompting separately.
+- **Pro tip:** Add `localhost` (without a port) under `Settings -> Browser -> Browser Actuation Rules` (controls where browser subagents may click and type; see Section 9) so local dev ports stop prompting separately.
 
 ---
 
@@ -118,9 +134,9 @@ I use **Gemini 4 Neon** for almost everything, but one of Antigravity's best fea
 
 | Model | Best For | Thinking Levels / Notes | Plan Availability |
 |---|---|---|---|
-| **Gemini 4 Neon** *(default)* | Daily coding driver: repo-level edits, refactoring, debugging, agent loops | `Low`, `Medium` (default), `High`, `Extra` (`xhigh`); up to 512K context | Paid Pro, Ultra, Enterprise |
-| **Gemini 4 Hydrogen** | Fast everyday work, boilerplate, tests, scheduled automations, Orchestrator executor | `Low`, `Medium`, `High`, `Extra` | **All plans (including Free)** |
-| **Gemini 4 Carbon** | Hardest multi-step architecture, deep math, or scientific reasoning (slowest) | `Low`, `Medium`, `High` | Paid Pro, Ultra, Enterprise |
+| **Gemini 4 Neon** *(default / `pro` tier)* | Daily coding driver: repo-level edits, refactoring, debugging, agent loops | `Low`, `Medium` (default), `High`, `Extra` (`xhigh`); up to 512K context | Paid Pro, Ultra, Enterprise |
+| **Gemini 4 Hydrogen** *(`flash` tier)* | Fast everyday work, boilerplate, tests, scheduled automations, Orchestrator executor | `Low`, `Medium`, `High`, `Extra` | **All plans (including Free)** |
+| **Gemini 4 Carbon** *(`pro` tier)* | Hardest multi-step architecture, deep math, or scientific reasoning (slowest) | `Low`, `Medium`, `High` | Paid Pro, Ultra, Enterprise |
 | **Claude Sonnet 5.5 (thinking)** | Fast Anthropic alternative inside Antigravity; Orchestrator executor option | Thinking enabled | **Non-trial paid Pro**, Ultra, Enterprise |
 | **Claude Opus 5.5 (thinking)** | Second opinions, hard architecture reviews, cross-model `/swarm` `@verifier` | Thinking enabled; Orchestrator planner option | **Non-trial paid Pro**, Ultra, Enterprise |
 | **Orchestrator** | Pairs a frontier planner (Neon, Carbon, or Opus 5.5) with a fast executor (Hydrogen, Neon, or Sonnet 5.5) in one turn | Configurable under `Settings -> Models -> Orchestrator Settings` | Paid Pro, Ultra, Enterprise (Enterprise fixed to Carbon + Hydrogen) |
@@ -130,6 +146,7 @@ I use **Gemini 4 Neon** for almost everything, but one of Antigravity's best fea
 - **Do not leave thinking on `Extra` (`xhigh`)** for routine edits: it thinks in loops and burns your 5-hour quota faster without better results. Leave Neon on `Medium` or `High` for day-to-day work.
 - **Cross-model superpower:** Build with Gemini 4 Neon, then switch to **Claude Opus 5.5** (or pin `@verifier` to Opus 5.5 in `/swarm`) to get an independent audit from a different model family without paying for a second subscription.
 - **View Usage panel:** Open from the model selector; highlights any model quota at 20% or below.
+- **Workflow tiers vs model names:** Subagents and `/run-workflow` scripts use model-agnostic tier names (`flash_lite`, `flash`, `pro`, or `inherit`) rather than marketing names (`flash` maps to Hydrogen; `pro` maps to Neon/Carbon). Run `agy models` in the CLI to see exact `--model` strings.
 - **Switch models mid-turn (`v2.35.2`):** The picker stays unlocked while a turn runs so you can pick a different model for your next `/btw` side question or follow-up.
 
 ---
@@ -169,13 +186,38 @@ Click **Start Voice mode** (round sound-bar button in an empty message box), or 
 
 ---
 
-## 8. Planning, Orchestrator & Side Questions
+## 8. Built-In Slash Commands, Planning, Orchestrator & Side Questions
+
+### Built-in Antigravity slash commands (walkthrough)
+Type `/` in the App or CLI prompt box to browse every command (plus any custom `.agents/skills/*/SKILL.md` you add). You can also stack multiple slash commands in a single prompt, such as `/plan /grill-me`.
+
+| Command | What it does | When to use it | Plan / Surface |
+|---|---|---|---|
+| **`/plan`** | Explores the repo first and writes a reviewable Plan artifact with a **Proceed** button before editing code | Non-trivial features or refactors where you want alignment before edits | All plans (App, CLI, IDE) |
+| **`/grill-me`** | Interviews you one multi-choice card at a time with `(Recommended)` first to resolve ambiguity | Open-ended specs; stack with `/plan /grill-me` | All plans (App, CLI, IDE) |
+| **`/btw`** | Opens a read-only fork of the thread with workspace read access; can promote to a full chat | Side questions mid-task without polluting context (stronger than Claude Code's tool-less `/btw`) | All plans (App, CLI, IDE) |
+| **`/browser`** | Delegates UI testing, screenshots, and web actions to a dedicated Flash browser subagent | Testing `localhost` apps or no-API web workflows | All plans (App, CLI, IDE) |
+| **`/run-workflow`** | Runs a Python orchestration script (`phase`, `parallel`, `pipeline`, JSON schemas) on Antigravity's bundled Python runtime | Repeatable multi-step loops, per-file PR audits, or build-review-fix pipelines | All plans (App, CLI) |
+| **`/swarm`** | Spawns named parallel workers and a `@verifier` coordinating on a shared live message board | Broad tasks that split cleanly across files, packages, or investigation tracks | All plans (App, CLI) |
+| **`/boost`** | Runs an on-demand multi-agent deep reasoning loop where improvement workers try to break prior attempts and re-run tests | Hard single-thread bugs, race conditions, algorithms, or tricky refactors | Paid plans (App, CLI, IDE) |
+| **`/teamwork`** | Runs a scoping interview, then launches an autonomous milestone team (`Sentinel`, `Orchestrator`, `Critic`, `Auditor`) in `~/teamwork_projects/` | Long-horizon multi-hour or multi-day migrations and deep research | Paid plans (App, CLI, IDE) |
+| **`/goal`** | Activates a stop hook so the agent cannot exit until deliverables pass real build and test checks | Overnight or long-running tasks where you want verified completion | All plans (App, CLI, IDE) |
+| **`/schedule`** | Sets a one-shot timer or recurring cron wake-up inside the current conversation | Polling a long job or running a recurring check in-thread | All plans (App, CLI, IDE) |
+| **`/automation`** | Interactive guide to set up a recurring background task managed in the Automations tab | Standing daily/weekly jobs (email digest, PR triage) outside a single thread | All plans (App) |
+| **`/generative_ui`** | Builds an interactive sandboxed HTML/SVG diagram, chart, or explainer inline or in the side panel | Explaining architecture, visualizing data, or walking through a system | All plans (App) |
+| **`/compact`** | Summarizes the conversation into a checkpoint to free up context window space | Long threads before starting the next implementation phase | All plans (App, CLI) |
+| **`/learn`** | Reviews your corrections in the session and drafts `learning_proposal.md` before updating rules or skills | Turning a mistake or setup discovery into permanent repo memory | All plans (App, CLI, IDE) |
+| **`/migrate-agent-settings`** | Wraps Claude Code/Cursor/Codex MCPs, skills, commands, and global rules into one reversible plugin | Day-one migration from Claude Code without modifying `~/.claude/` | All plans (App, CLI) |
+| **`/plugin`** | Browse, install, enable, disable, or create plugins from the Marketplace | Adding OAuth integrations (Gmail, Linear, Figma) or packaging skills | All plans (App, CLI, IDE) |
+| **`/antigravity-guide`** | Answers Antigravity usage and config questions directly from official docs | Looking up settings, flags, or customization syntax without leaving chat | All plans (App, CLI) |
+
+Useful CLI-only utilities in `agy`: `/diff` (interactive diff + inline `C` comments), `/context` (token breakdown), `/resume` (reopen App or CLI threads), `/usage` (quota check), `/voice` (live voice or dictation), `/effort` (thinking level), and `/permissions`.
 
 ### Stack `/plan /grill-me` before coding
 ```text
 /plan /grill-me Add rate limiting to our public API endpoints
 ```
-Reads the codebase first so it never asks anything the code can answer, interviews you one multi-choice card at a time with **(Recommended)** first, then produces a reviewable Plan artifact with a **Proceed** button.
+Antigravity lets you stack multiple slash commands in one prompt. It reads the codebase first so it never asks anything the code can answer, interviews you one multi-choice card at a time with **(Recommended)** first, then produces a reviewable Plan artifact with a **Proceed** button.
 
 ### Orchestrator (Planner + Executor in One Turn)
 Configure under `Settings -> Models -> Orchestrator Settings` (e.g. `Gemini 4 Neon` or `Claude Opus 5.5` as Planner + `Gemini 4 Hydrogen` as Executor):
@@ -199,7 +241,7 @@ sequenceDiagram
 ```
 
 ### Side Questions (`/btw`) & Visual Explainers (`/generative_ui`)
-- **`/btw`:** Forks conversation history into a read-only Side Question tab with workspace read access so quick lookups never pollute your main thread. Supports **Insert into main conversation** and **Promote to Conversation**.
+- **`/btw`:** Forks conversation history into a read-only Side Question tab with workspace read access so quick lookups never pollute your main thread (unlike Claude Code's tool-less ephemeral `/btw`). Supports **Insert into main conversation** and **Promote to Conversation**.
 - **`/generative_ui`:** Generates a single-file sandboxed interactive HTML/SVG diagram inline or in the side panel.
 
 ---
@@ -210,8 +252,8 @@ sequenceDiagram
 
 | Mode | Speed & Setup | Best For | Catch |
 |---|---|---|---|
-| **Built-in `/browser`** (App personal accounts `v2.30+`) | **Fastest**, zero setup, runs on dedicated **Gemini Flash** subagent in lean webview, parallel tabs, zero focus theft | Localhost app testing, parallel checks, signed-in sites after 1-time login (persistent profile) | Isolated profile (no Chrome cookie import), no Lighthouse/DevTools profiling |
-| **Live Chrome (`chrome-devtools-mcp --autoConnect`)** | 30-second setup (`configs/mcp_config.chrome.json` + 1 checkbox) | Existing logged-in Chrome tabs, Lighthouse audits, heap snapshots, `evaluate_script` | Slower if driven by Neon High (delegate to a **Flash subagent**) |
+| **Built-in `/browser`** (App personal accounts `v2.30+`) | **Fastest**, zero setup, runs on dedicated **Gemini Flash** subagent in lean webview, parallel tabs, zero focus theft | Localhost app testing, parallel checks, signed-in sites after 1-time login (persistent profile) | Isolated profile (no Chrome cookie import; `/browser` never uses `chrome-devtools` MCP), no Lighthouse/DevTools profiling |
+| **Live Chrome (`chrome-devtools-mcp --autoConnect`)** | 30-second setup (`02-browser-use/mcp_config.chrome.json` + 1 checkbox) | Existing logged-in Chrome tabs, Lighthouse audits, heap snapshots, `evaluate_script` | Do not prefix with `/browser`; ask a **Flash subagent** to use `chrome-devtools` MCP tools |
 
 **Live Chrome setup** (config in [`02-browser-use/mcp_config.chrome.json`](02-browser-use/mcp_config.chrome.json)):
 1. Open `chrome://inspect/#remote-debugging` in Chrome (`v144+`) and check **Allow remote debugging for this browser instance**.
@@ -242,29 +284,32 @@ sequenceDiagram
 
 ## 11. Dynamic Workflows (`/run-workflow`)
 
-Available on **all plans including Free**. Antigravity runs a real Python script on a bundled Python runtime with `phase()`, `parallel()`, `pipeline()`, persistent multi-turn agents, and JSON Schema outputs via `finish`.
+Available on **all plans including Free**. Antigravity runs a real Python script on a bundled Python runtime with `phase()`, `parallel()`, `pipeline()`, persistent multi-turn agents, and JSON Schema outputs via the child agent's structured `finish` tool. Never run these scripts directly with `python3`: `/run-workflow` executes them on the bundled runtime and injects `args`, `phase`, `agent`, `parallel`, `log`, and top-level `await`.
 
 ```mermaid
 flowchart LR
-    P1["1. Plan (research / pro)"] --> P2["2. Implement (Builder)"]
+    P1["1. Plan (research / inherit)"] --> P2["2. Implement (Builder)"]
     P2 --> R1["3a. Correctness (flash)"]
     P2 --> R2["3b. Security (flash)"]
     P2 --> R3["3c. Simplicity (flash)"]
-    R1 --> Gate{"Any blockers?"}
+    R1 --> Gate{"All approved?"}
     R2 --> Gate
     R3 --> Gate
-    Gate -- "Yes" --> Fix["4. Builder fixes + re-tests"]
+    Gate -- "No (up to 2 fix rounds)" --> Fix["4. Builder fixes + re-tests"]
     Fix --> R1
-    Gate -- "No" --> Done["Approved"]
+    Fix --> R2
+    Fix --> R3
+    Gate -- "Yes" --> Done["Approved"]
 ```
 
 Run the two ready-to-use workflows in this repo:
-- [`03-dynamic-workflows/build_loop.py`](03-dynamic-workflows/build_loop.py): Plan -> Implement -> 3 parallel fresh Flash reviewers -> Fix loop
-- [`03-dynamic-workflows/pr_audit.py`](03-dynamic-workflows/pr_audit.py): Parallel per-file diff audit on Flash
+- [`03-dynamic-workflows/build_loop.py`](03-dynamic-workflows/build_loop.py): Plan -> Implement -> 3 parallel fresh Flash reviewers (fed deterministic Python diffs) -> up to 2 fix rounds with final verification
+- [`03-dynamic-workflows/pr_audit.py`](03-dynamic-workflows/pr_audit.py): Python git discovery + per-file diff extraction -> parallel Flash audit -> synthesis verdict (`base="main"` for working-tree edits or `base="main...HEAD"` for PR branches)
 
 ```text
 /run-workflow Run 03-dynamic-workflows/build_loop.py with task="Add input validation to the signup route"
 /run-workflow Run 03-dynamic-workflows/pr_audit.py
+/run-workflow Run 03-dynamic-workflows/pr_audit.py with base="main...HEAD"
 ```
 
 ---
@@ -283,6 +328,11 @@ flowchart TD
     Multi -- "Multi-day migration" --> Team["/teamwork (Paid)"]
     Multi -- "Across separate repos" --> Conv["ConversationService API (Free)"]
 ```
+
+### Quick guide: `/boost` vs `/swarm` vs `/teamwork`
+- **`/boost` (Paid, App/CLI/IDE):** For when the problem is **hard** rather than broad (race conditions, subtle bugs, tricky algorithms, tightly coupled refactors). Starts immediately; an orchestrator runs iterative implement, challenge, fix, and test-verification rounds where improvement workers actively try to break prior attempts.
+- **`/swarm` (Free on all plans, App/CLI):** For when work is **broad** and splits cleanly across files, packages, or investigation tracks. Spawns named parallel workers and a `@verifier` on a live message board you can watch and steer.
+- **`/teamwork` (Paid, App/CLI/IDE):** For **multi-hour or multi-day** campaigns (repo-scale migrations, simulations, deep research). Starts with a scoping interview, then runs specialized roles (`Sentinel`, `Project Orchestrator`, plus independent `Critic`, `Challenger`, and `Auditor` gates per milestone) in a dedicated `~/teamwork_projects/<project>` directory.
 
 ### Swarm (`/swarm`) + Cross-Model Verification
 
@@ -352,10 +402,10 @@ flowchart LR
 - **Rule** = invariant ("always use `zod`"). **Skill** = multi-step procedure (`SKILL.md`, automatically becomes `/<skill-name>`).
 - **3 silent traps to avoid:**
   1. `.agents/rules/*.md` **must** start with YAML frontmatter (`trigger: always_on | model_decision | glob | manual`). Missing or camelCase triggers (`alwaysOn`) are silently dropped. (`AGENTS.md` uses no frontmatter.)
-  2. Directory scanning is **one level deep**. Nested folders (`.agents/rules/security/keys.md`) are skipped unless registered in `.agents/rules.json` / `.agents/skills.json`, and subfolders below workspace root are not auto-loaded.
+  2. Directory scanning is **one level deep**. Nested folders (`.agents/rules/security/keys.md`) are skipped unless registered in `.agents/rules.json` / `.agents/skills.json`. Rules walk **up** from CWD to repo root, never down into subdirectories (unlike Claude Code's lazy nested `CLAUDE.md` loading).
   3. Rules cap at **24 KB/file** and **20,000 tokens total** (auto-demoting large rules to pointers). Use `@[label](path)` to inline another file into a rule.
 - **`/learn`:** Reviews your corrections in the session and drafts `learning_proposal.md` before updating `AGENTS.md` or creating a skill.
-- **JSON Lifecycle Hooks (`.agents/hooks.json`):** Run shell scripts on `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, and `Stop` (e.g. auto-format after `edit_file`).
+- **JSON Lifecycle Hooks (`.agents/hooks.json`):** Run shell scripts on `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, and `Stop` (e.g. auto-format after `edit_file`). **Three breaking differences from Claude Code hooks:** they live in `.agents/hooks.json` (not `settings.json`), match **snake_case** tool names (`run_command`, `edit_file`, not `Bash`/`Edit`), and control allow/deny via **JSON on stdout** (`{}` or `{"decision":"deny"}`) rather than exit code 2.
 - **`/goal`:** Activates a goal stop hook so the agent cannot stop early until deliverables are verified against real build/test output.
 
 ---
@@ -395,10 +445,10 @@ agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestra
 | Dimension | `agy -p` (CLI) | Antigravity Python SDK | Google ADK |
 |---|---|---|---|
 | **Auth** | Personal Pro/Ultra quota | `GEMINI_API_KEY`, Vertex AI, or **100% offline local models** (LiteRT Gemma 4 / Ollama) | `GEMINI_API_KEY` / Vertex AI |
-| **Built-in coding harness** | Full | **13 built-in tools** (files, shell, web, subagents) + `SKILL.md` + MCP | Build tools yourself |
+| **Built-in coding harness** | Full | **Built-in coding tools** (files, shell, web, subagents) + `SKILL.md` + MCP | Build tools yourself |
 | **Python integration** | Stdout text | Native Python tools, Pydantic `response_schema`, async `ask_user` approval callbacks | Full custom graph control |
 
-**Billing catch:** The Python SDK does **not** use consumer Pro/Ultra subscriptions. See [`05-python-sdk/pr_auditor.py`](05-python-sdk/pr_auditor.py) for a 35-line read-only Pydantic auditor.
+**Billing catch:** The Python SDK does **not** use consumer Pro/Ultra subscriptions. `LocalAgentConfig` runs local tools in `cwd` against Gemini API (use `LiteRTAgentConfig` or `LocalOpenAIAgentConfig` for offline models). See [`05-python-sdk/pr_auditor.py`](05-python-sdk/pr_auditor.py) for a minimal read-only Pydantic auditor.
 
 ---
 

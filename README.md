@@ -1,6 +1,6 @@
 # Google Antigravity Course
 
-Code, workflows, configs, and visual diagrams from **The Complete Google Antigravity Course (FREE)**.
+Code, workflows, configs, and visual diagrams from **The best Google Antigravity course in the world (100% FREE)**.
 
 - Build real AI software and systems with coding agents: [aiengineer.co](https://aiengineer.co)
 - Free AI developer community: [skool.com/ai-developer](https://www.skool.com/ai-developer)
@@ -15,6 +15,6 @@ Code, workflows, configs, and visual diagrams from **The Complete Google Antigra
 |---|---|
 | [01-setup/](01-setup/) | First-day checklist (Google Workspace catch, `Auto` default, `/migrate-agent-settings`, macOS hotkeys) |
 | [02-browser-use/](02-browser-use/) | Built-in `/browser` vs live Chrome (`mcp_config.chrome.json`) and no-API YouTube pinned-comment prompt |
-| [03-dynamic-workflows/](03-dynamic-workflows/) | Reusable Python workflows: `build_loop.py` (Plan -> Implement -> 3-way Flash Review -> Fix) and `pr_audit.py` |
-| [04-multi-project-config/](04-multi-project-config/) | Per-repo projects + `skills.json` manifest + cross-project sidebar worker prompt + `AGENTS.md` traps |
+| [03-dynamic-workflows/](03-dynamic-workflows/) | Reusable Python workflows: `build_loop.py` (Plan -> Implement -> 3-way Flash Review -> Fix loop) and `pr_audit.py` |
+| [04-multi-project-config/](04-multi-project-config/) | Per-repo projects + `skills.json` manifest + cross-project sidebar worker + `/swarm` prompt + `AGENTS.md` traps |
 | [05-python-sdk/](05-python-sdk/) | Antigravity Python SDK vs Google ADK vs `agy -p`, plus `pr_auditor.py` (Pydantic structured output) |

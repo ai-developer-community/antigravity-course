@@ -12,8 +12,14 @@ Do **not** dump N unrelated repos into one mega Multi-Folder Project (it causes 
 Open a new thread in the sidebar in my <other-project> to audit open TODOs and summarize them, using flash.
 ```
 
-## Cross-model `/swarm` verification (Free on all plans)
+## Cross-model `/swarm` verification (`/swarm` is Free; Claude Opus 5.5 requires paid Pro/Ultra)
 
 ```text
 /swarm Add tests for module A and module B. Run @verifier on Claude Opus 5.5 to audit both diffs and run the test suite.
 ```
+
+## 3 silent `AGENTS.md` and rules traps
+
+1. `.agents/rules/*.md` must start with YAML frontmatter (`trigger: always_on | model_decision | glob | manual`). Missing or camelCase triggers (`alwaysOn`) are silently dropped (`AGENTS.md` uses no frontmatter).
+2. Scanning is one level deep: nested folders under `.agents/rules/` are skipped unless listed in `.agents/rules.json`, and subfolders below workspace root are not auto-loaded (unlike Claude Code's nested `CLAUDE.md`).
+3. Rules cap at 24 KB per file and 20,000 tokens total, auto-demoting oversized files to pointers.
