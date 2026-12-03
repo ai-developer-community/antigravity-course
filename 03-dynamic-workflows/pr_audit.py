@@ -1,22 +1,29 @@
-"""Dynamic Workflow: Deterministic Git Discovery -> Parallel Flash Audit -> Pro Verdict.
+"""Dynamic Workflow: Deterministic Git Discovery -> Parallel Flash Audit -> Verdict.
 
-Run inside Antigravity App or CLI:
+Do not run directly with `python3`. Invoke via `/run-workflow` in Antigravity App
+or CLI, which runs this on Antigravity's bundled Python runtime and injects
+`args`, `phase`, `agent`, `parallel`, `log`, and top-level `await`:
+
     /run-workflow Run 03-dynamic-workflows/pr_audit.py
     /run-workflow Run 03-dynamic-workflows/pr_audit.py with base="HEAD~1"
+    /run-workflow Run 03-dynamic-workflows/pr_audit.py with base="main...HEAD"
 """
 
 import json
-import shlex
 import subprocess
 from pathlib import Path
 
 SKIP_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".lock"}
 SKIP_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Cargo.lock"}
 MAX_BYTES = 150_000
+MAX_DIFF_CHARS = 25_000
 
+# Use base="main" for working-tree edits, "HEAD~1" for last commit, or "main...HEAD" for PR branches.
 base = args.get("base", "main")
 if not isinstance(base, str) or not base.strip() or base.startswith("-"):
     raise ValueError(f"Invalid base ref: {base!r}")
+
+verdict_model = args.get("verdict_model", "inherit")
 
 phase("1. Discover changed files (Python)")
 root_proc = subprocess.run(
@@ -53,13 +60,23 @@ log(f"Found {len(files)} file(s) to audit against {base}{suffix}.")
 if not files:
     log("Verdict: SHIP (no auditable files changed).")
 else:
+    diffs = {
+        path: subprocess.run(
+            ["git", "diff", base, "--", path],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        ).stdout[:MAX_DIFF_CHARS]
+        for path in files
+    }
+
     phase(f"2. Audit {len(files)} file(s) in parallel (Flash)")
     results = await parallel(
         files,
         lambda path: agent(
-            f"Run `git diff {shlex.quote(base)} -- {shlex.quote(path)}` and read {path} only for surrounding context. "
+            f"Audit this diff for `{path}` (read `{path}` only for surrounding context). "
             "Flag real bugs, missing error handling, or missing tests introduced by this diff only. "
-            "Ignore pre-existing issues outside changed hunks.",
+            f"Ignore pre-existing issues outside changed hunks.\n\n```diff\n{diffs[path]}\n```",
             type_name="research",
             model="flash",
             role=f"Audit {path}",
@@ -88,13 +105,13 @@ else:
     if not flagged:
         log("Verdict: SHIP (all audited files clean).")
     else:
-        phase("3. Synthesize PR verdict (Pro)")
+        phase("3. Synthesize PR verdict")
         verdict = await agent(
             f"Synthesize these per-file diff audit findings across changed files {files} into one PR verdict. "
             "Drop false positives or pre-existing nits, deduplicate overlap, and note any cross-file risk.\n\n"
             f"Findings:\n{json.dumps(flagged, indent=2)}",
             type_name="research",
-            model="pro",
+            model=verdict_model,
             role="Synthesize PR verdict",
             schema={
                 "type": "object",
