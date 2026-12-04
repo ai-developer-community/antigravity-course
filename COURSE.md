@@ -286,6 +286,16 @@ sequenceDiagram
 
 Available on **all plans including Free**. Antigravity runs a real Python script on a bundled Python runtime with `phase()`, `parallel()`, `pipeline()`, persistent multi-turn agents, and JSON Schema outputs via the child agent's structured `finish` tool. Never run these scripts directly with `python3`: `/run-workflow` executes them on the bundled runtime and injects `args`, `phase`, `agent`, `parallel`, `log`, and top-level `await`.
 
+### Why deterministic workflows save you tokens and money
+
+The rule is simple: **let Python handle deterministic plumbing, and spend LLM tokens only on judgment.** Compared to asking one Frontier model in a long chat thread to "check every changed file, review it from 3 angles, and loop until clean", a deterministic Python workflow cuts token burn, quota usage, and latency in five concrete ways:
+
+- **Zero tokens spent on plumbing:** Python runs `git diff`, filters out binaries, lockfiles, and oversized files, tracks retry counts, and aggregates results in milliseconds with zero model calls.
+- **Model tiering by default:** Fan out cheap, fast `flash` agents in `parallel()` for per-file audits or review passes, and reserve a heavier `pro` model for planning or final synthesis.
+- **Conditional short-circuiting:** Structured JSON `schema` outputs let Python skip expensive steps altogether. In `pr_audit.py`, if every `flash` reviewer returns `"clean"`, the script emits `SHIP` and never calls `pro`.
+- **Fresh, small context windows:** Each parallel agent gets only one file or one review angle instead of re-sending a growing 100k-token conversation history on every turn.
+- **Repeatable gates instead of prompt drift:** Real Python `if` and `for` loops enforce hard stop conditions (all reviewers approved, max 2 fix rounds) rather than hoping an agent still follows your rules 20 turns later.
+
 ```mermaid
 flowchart LR
     P1["1. Plan (research / inherit)"] --> P2["2. Implement (Builder)"]
@@ -304,7 +314,7 @@ flowchart LR
 
 Run the two ready-to-use workflows in this repo:
 - [`03-dynamic-workflows/build_loop.py`](03-dynamic-workflows/build_loop.py): Plan -> Implement -> 3 parallel fresh Flash reviewers (fed deterministic Python diffs) -> up to 2 fix rounds with final verification
-- [`03-dynamic-workflows/pr_audit.py`](03-dynamic-workflows/pr_audit.py): Python git discovery + per-file diff extraction -> parallel Flash audit -> synthesis verdict (`base="main"` for working-tree edits or `base="main...HEAD"` for PR branches)
+- [`03-dynamic-workflows/pr_audit.py`](03-dynamic-workflows/pr_audit.py): Deterministic Python git discovery + file filtering -> parallel Flash audit -> conditional Pro synthesis verdict (`base="main"` for working-tree edits or `base="main...HEAD"` for PR branches)
 
 ```text
 /run-workflow Run 03-dynamic-workflows/build_loop.py with task="Add input validation to the signup route"
