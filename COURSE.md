@@ -130,6 +130,16 @@ flowchart TD
 
 ## 5. Models & Quota Control
 
+### Model tier translation: Gemini 4 vs Claude 5.5 vs OpenAI GPT-6
+
+If you already know Claude or OpenAI model tiers, here is the one-glance translation so `Hydrogen`, `Neon`, and `Carbon` click immediately:
+
+| Tier / Role | Google Antigravity (Gemini 4) | Anthropic Equivalent | OpenAI Equivalent | Workflow Tier |
+|---|---|---|---|---|
+| **Fast / cheap worker** | **Gemini 4 Hydrogen** *(All plans incl. Free)* | Claude Haiku 5.5 | GPT-6.1 Terra / GPT-6 Luna | `flash` |
+| **Daily coding driver** | **Gemini 4 Neon** *(Paid Pro / Ultra)* | Claude Sonnet 5.5 / Opus 5.5 | GPT-6.2 Sol | `pro` (default) |
+| **Deepest reasoning** | **Gemini 4 Carbon** *(Paid Pro / Ultra)* | Claude Opus 5.5 / Fable 5.2 | GPT-6.2 Astra | `pro` (max) |
+
 I use **Gemini 4 Neon** for almost everything, but one of Antigravity's best features is that you are not locked into one model family. **Claude Sonnet 5.5 and Claude Opus 5.5 (thinking)** are included right inside the same paid Google AI Pro or Ultra plan alongside Gemini.
 
 | Model | Best For | Thinking Levels / Notes | Plan Availability |
@@ -248,7 +258,12 @@ sequenceDiagram
 
 ## 9. Browser Use: Built-In vs Live Chrome
 
-**Engineering rule of thumb:** Use an API when one exists (like YouTube descriptions via the YouTube Data API). Use browser automation for the last mile that has **no API**, like posting and pinning CTA comments across YouTube videos or testing live UI flows.
+**How Browser Use differs from APIs and Playwright scripts:**
+- **Versus an official API:** Always use an API when one exists (for example, YouTube video descriptions have an API; **pinned comments do not**).
+- **Versus Playwright scripts:** No brittle CSS selectors to maintain; a Gemini Flash browser agent adapts to minor UI changes live.
+- **Built-in `/browser` vs Live Chrome MCP:** `/browser` is zero setup, fastest, and keeps its own persistent login profile, but cannot see your existing Chrome tabs or run Lighthouse/heap profiles. Live Chrome MCP attaches to your real Chrome window and unlocks full DevTools, but takes 30 seconds to wire up and must be delegated to a Flash subagent **without** `/browser`.
+
+**When not to use either:** Skip browser automation whenever a REST/GraphQL API or CLI exists, when you only need static docs (`search_web` or `curl` is faster and cheaper), or when you need OS-level desktop control outside the browser and workspace files (not supported).
 
 | Mode | Speed & Setup | Best For | Catch |
 |---|---|---|---|
@@ -320,14 +335,15 @@ flowchart LR
     Gate -- "Yes" --> Done["Approved"]
 ```
 
-Run the two ready-to-use workflows in this repo:
-- [`03-dynamic-workflows/build_loop.py`](03-dynamic-workflows/build_loop.py): Plan -> Implement -> 3 parallel fresh Flash reviewers (fed deterministic Python diffs) -> up to 2 fix rounds with final verification
+Run the three ready-to-use workflows in this repo:
+- [`03-dynamic-workflows/issue_triage.py`](03-dynamic-workflows/issue_triage.py): Fetch open GitHub issues via `gh` -> parallel Flash codebase investigation per issue -> ranked obsolete, small, medium, and large report
 - [`03-dynamic-workflows/pr_audit.py`](03-dynamic-workflows/pr_audit.py): Deterministic Python git discovery + file filtering -> parallel Flash audit -> conditional Pro synthesis verdict (`base="main"` for working-tree edits or `base="main...HEAD"` for PR branches)
+- [`03-dynamic-workflows/build_loop.py`](03-dynamic-workflows/build_loop.py): Plan -> Implement -> 3 parallel fresh Flash reviewers (fed deterministic Python diffs) -> up to 2 fix rounds with final verification
 
 ```text
-/run-workflow Run 03-dynamic-workflows/build_loop.py with task="Add input validation to the signup route"
-/run-workflow Run 03-dynamic-workflows/pr_audit.py
+/run-workflow Run 03-dynamic-workflows/issue_triage.py with limit=10
 /run-workflow Run 03-dynamic-workflows/pr_audit.py with base="main...HEAD"
+/run-workflow Run 03-dynamic-workflows/build_loop.py with task="Add input validation to the signup route"
 ```
 
 ---
@@ -347,10 +363,12 @@ flowchart TD
     Multi -- "Across separate repos" --> Conv["ConversationService API (Free)"]
 ```
 
-### Quick guide: `/boost` vs `/swarm` vs `/teamwork`
+### Quick guide: `/boost` vs `/swarm` vs `/teamwork` vs `/run-workflow`
 - **`/boost` (Paid, App/CLI/IDE):** For when the problem is **hard** rather than broad (race conditions, subtle bugs, tricky algorithms, tightly coupled refactors). Starts immediately; an orchestrator runs iterative implement, challenge, fix, and test-verification rounds where improvement workers actively try to break prior attempts.
-- **`/swarm` (Free on all plans, App/CLI):** For when work is **broad** and splits cleanly across files, packages, or investigation tracks. Spawns named parallel workers and a `@verifier` on a live message board you can watch and steer.
+- **`/swarm` (Free on all plans, App/CLI):** For when work is **broad** and workers need to talk to each other on a live message board across files, packages, or investigation tracks, with an optional cross-model `@verifier`.
+- **`/run-workflow` (Free on all plans, App/CLI):** For when you already know the exact repeatable steps, loops, or N-item fan-out and want Python to enforce JSON gates at lower token cost.
 - **`/teamwork` (Paid, App/CLI/IDE):** For **multi-hour or multi-day** campaigns (repo-scale migrations, simulations, deep research). Starts with a scoping interview, then runs specialized roles (`Sentinel`, `Project Orchestrator`, plus independent `Critic`, `Challenger`, and `Auditor` gates per milestone) in a dedicated `~/teamwork_projects/<project>` directory.
+- **When not to use any of these:** For an everyday 1-to-3 file feature or bug fix, stick to normal chat or Orchestrator.
 
 ### Swarm (`/swarm`) + Cross-Model Verification
 
@@ -417,7 +435,7 @@ flowchart LR
 
 ## 13. `AGENTS.md`, Rules, `/learn` & JSON Hooks
 
-- **Rule** = invariant ("always use `zod`"). **Skill** = multi-step procedure (`SKILL.md`, automatically becomes `/<skill-name>`).
+- **Rules vs Skills vs Workflows:** **Rule** (`AGENTS.md`, `.agents/rules/*.md`) = always-on guardrail ("always use `zod`"). **Skill** (`SKILL.md`) = on-demand playbook loaded when relevant, automatically exposed as `/<skill-name>`. **Workflow** (`/run-workflow`) = deterministic Python code loop with JSON gates.
 - **3 silent traps to avoid:**
   1. `.agents/rules/*.md` **must** start with YAML frontmatter (`trigger: always_on | model_decision | glob | manual`). Missing or camelCase triggers (`alwaysOn`) are silently dropped. (`AGENTS.md` uses no frontmatter.)
   2. Directory scanning is **one level deep**. Nested folders (`.agents/rules/security/keys.md`) are skipped unless registered in `.agents/rules.json` / `.agents/skills.json`. Rules walk **up** from CWD to repo root, never down into subdirectories (unlike Claude Code's lazy nested `CLAUDE.md` loading).
@@ -466,7 +484,7 @@ agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestra
 | **Built-in coding harness** | Full | **Built-in coding tools** (files, shell, web, subagents) + `SKILL.md` + MCP | Build tools yourself |
 | **Python integration** | Stdout text | Native Python tools, Pydantic `response_schema`, async `ask_user` approval callbacks | Full custom graph control |
 
-**Billing catch:** The Python SDK does **not** use consumer Pro/Ultra subscriptions. `LocalAgentConfig` runs local tools in `cwd` against Gemini API (use `LiteRTAgentConfig` or `LocalOpenAIAgentConfig` for offline models). See [`05-python-sdk/pr_auditor.py`](05-python-sdk/pr_auditor.py) for a minimal read-only Pydantic auditor.
+**Billing catch & when to pick which:** The Python SDK does **not** use consumer Pro/Ultra subscriptions. Use **Python SDK** for headless CI/cron jobs, backend services, Pydantic outputs, or offline local models (`LiteRTAgentConfig` / `LocalOpenAIAgentConfig`). Use **`agy -p`** for quick local shell scripts or local web tools billed to your Pro/Ultra quota. Use **`/run-workflow`** for interactive multi-agent loops inside Antigravity. See [`05-python-sdk/pr_auditor.py`](05-python-sdk/pr_auditor.py) for a minimal read-only Pydantic auditor.
 
 ---
 

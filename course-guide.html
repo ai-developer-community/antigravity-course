@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Antigravity Course Guide (100% Free)</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-code: #0f172a;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-faint: #64748b;
+    --text-code: #e2e8f0;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --red-border: #fecaca;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --svg-box: #ffffff;
+    --svg-box-alt: #f1f5f9;
+    --svg-stroke: #94a3b8;
+    --svg-text: #0f172a;
+    --svg-sub: #475569;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --sidebar-w: 280px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-subtle: #111827;
+    --bg-card: #131c31;
+    --bg-code: #070b14;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-faint: #94a3b8;
+    --text-code: #e2e8f0;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --accent: #60a5fa;
+    --accent-soft: rgba(37, 99, 235, 0.16);
+    --accent-border: rgba(96, 165, 250, 0.35);
+    --green: #34d399;
+    --green-soft: rgba(5, 150, 105, 0.15);
+    --green-border: rgba(52, 211, 153, 0.35);
+    --amber: #fbbf24;
+    --amber-soft: rgba(217, 119, 6, 0.16);
+    --amber-border: rgba(251, 191, 36, 0.35);
+    --red: #f87171;
+    --red-soft: rgba(220, 38, 38, 0.16);
+    --red-border: rgba(248, 113, 113, 0.35);
+    --purple: #a78bfa;
+    --purple-soft: rgba(124, 58, 237, 0.16);
+    --purple-border: rgba(167, 139, 250, 0.35);
+    --svg-box: #131c31;
+    --svg-box-alt: #1e293b;
+    --svg-stroke: #64748b;
+    --svg-text: #f1f5f9;
+    --svg-sub: #94a3b8;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    z-index: 1000;
+    transition: width 0.08s linear;
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--bg-subtle);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+  }
+
+  .sidebar-header {
+    padding: 18px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .theme-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .nav-search {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 13px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .nav-search:focus { border-color: var(--accent); }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px 8px 24px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .nav-item a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.35;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-item a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .nav-item a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    min-width: 18px;
+  }
+  .nav-item a.active .nav-num { color: var(--accent); }
+
+  /* Main content */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+    padding: 40px 48px 96px;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 28px 32px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .hero p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .pill-primary:hover { opacity: 0.92; color: #fff; }
+
+  /* Sections */
+  section {
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 20px;
+  }
+  section:first-of-type { border-top: none; margin-top: 0; padding-top: 8px; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sec-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 24px 0 10px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0 0 14px; color: var(--text-muted); }
+  strong { color: var(--text); }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--text-muted); }
+  li { margin-bottom: 7px; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.87em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  /* Callouts */
+  .callout {
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    margin: 16px 0;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .callout.green { border-color: var(--green-border); background: var(--green-soft); }
+  .callout.amber { border-color: var(--amber-border); background: var(--amber-soft); }
+  .callout.red { border-color: var(--red-border); background: var(--red-soft); }
+  .callout-title {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+  .callout.green .callout-title { color: var(--green); }
+  .callout.amber .callout-title { color: var(--amber); }
+  .callout.red .callout-title { color: var(--red); }
+
+  /* Cards & Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .card p, .card ul { margin: 0; font-size: 14px; }
+  .card ul { padding-left: 18px; margin-top: 6px; }
+  .card.do { border-top: 3px solid var(--green); }
+  .card.dont { border-top: 3px solid var(--red); }
+  .card.pillar { border-top: 3px solid var(--accent); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td { color: var(--text-muted); }
+
+  /* Code Blocks */
+  .code-block {
+    position: relative;
+    margin: 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+  .copy-btn.copied { border-color: #34d399; color: #34d399; }
+  pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-code);
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Diagrams */
+  .diagram {
+    margin: 18px 0;
+    padding: 18px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 560px;
+  }
+
+  /* Interactive Tabs */
+  .tabs {
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-card);
+  }
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 6px 0;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 7px 7px 0 0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    background: var(--bg-card);
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-panel {
+    display: none;
+    padding: 16px 18px;
+  }
+  .tab-panel.active { display: block; }
+
+  /* Filter Input for Slash Commands */
+  .inline-filter {
+    width: 100%;
+    max-width: 340px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .inline-filter:focus { border-color: var(--accent); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+  }
+  .tag-free { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .tag-paid { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+  .tag-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  .mobile-menu-btn {
+    display: none;
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 200;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+    .sidebar.open { transform: translateX(0); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    .main { margin-left: 0; padding: 24px 20px 80px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .mobile-menu-btn { display: inline-flex; }
+  }
+
+  @media print {
+    .sidebar, .progress-bar, .copy-btn, .theme-btn, .mobile-menu-btn { display: none !important; }
+    .main { margin-left: 0; padding: 0; }
+    .code-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="mobile-menu-btn" id="mobileMenuBtn">Course Map</button>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-title">Antigravity Course</span>
+        <button class="theme-btn" id="themeToggle" title="Toggle light/dark mode">Dark</button>
+      </div>
+      <input type="text" class="nav-search" id="navSearch" placeholder="Filter sections...">
+    </div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item"><a href="#s1"><span class="nav-num">01</span>What Antigravity Is &amp; Layouts</a></li>
+      <li class="nav-item"><a href="#s2"><span class="nav-num">02</span>Pricing &amp; Workspace Catch</a></li>
+      <li class="nav-item"><a href="#s3"><span class="nav-num">03</span>Migrate from Claude Code</a></li>
+      <li class="nav-item"><a href="#s4"><span class="nav-num">04</span>Permissions &amp; Sandbox</a></li>
+      <li class="nav-item"><a href="#s5"><span class="nav-num">05</span>Models &amp; Quota Control</a></li>
+      <li class="nav-item"><a href="#s6"><span class="nav-num">06</span>Power-User Hotkeys</a></li>
+      <li class="nav-item"><a href="#s7"><span class="nav-num">07</span>Gemini Live Voice Mode</a></li>
+      <li class="nav-item"><a href="#s8"><span class="nav-num">08</span>Slash Commands &amp; Orchestrator</a></li>
+      <li class="nav-item"><a href="#s9"><span class="nav-num">09</span>Browser Use: Built-In vs Chrome</a></li>
+      <li class="nav-item"><a href="#s10"><span class="nav-num">10</span>Review Pane, Tools &amp; MCP Apps</a></li>
+      <li class="nav-item"><a href="#s11"><span class="nav-num">11</span>Dynamic Workflows</a></li>
+      <li class="nav-item"><a href="#s12"><span class="nav-num">12</span>Multi-Agent: Swarm, Boost, Teamwork</a></li>
+      <li class="nav-item"><a href="#s13"><span class="nav-num">13</span>AGENTS.md, Rules &amp; Hooks</a></li>
+      <li class="nav-item"><a href="#s14"><span class="nav-num">14</span>Phone, Remote &amp; CLI (agy)</a></li>
+      <li class="nav-item"><a href="#s15"><span class="nav-num">15</span>Python SDK vs ADK vs CLI</a></li>
+      <li class="nav-item"><a href="#s16"><span class="nav-num">16</span>Honest Verdict vs Claude Code</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero">
+        <span class="hero-eyebrow">100% Free Interactive Course Review Guide</span>
+        <h1>The Best Google Antigravity Course in the World</h1>
+        <p><strong>Core question:</strong> Is Google Antigravity actually worth learning if you already use Claude Code, and how do you use every part of it properly without wasting quota?</p>
+        <div class="hero-links">
+          <a class="pill pill-primary" href="#s11">Jump to Dynamic Workflows</a>
+          <a class="pill" href="#s12">Multi-Agent Decision Tree</a>
+          <a class="pill" href="#s8">All 17 Slash Commands</a>
+          <a class="pill" href="https://aiengineer.co" target="_blank" rel="noopener">aiengineer.co</a>
+          <a class="pill" href="https://www.skool.com/ai-developer" target="_blank" rel="noopener">Free Community</a>
+        </div>
+      </header>
+
+      <!-- SECTION 1 -->
+      <section id="s1">
+        <div class="sec-head"><span class="sec-badge">01</span><h2>What Antigravity Is &amp; The Two Layouts</h2></div>
+        <p>Google Antigravity is <strong>one shared agent runtime</strong> exposed across five surfaces. The four interactive surfaces share <code>~/.gemini/config/</code> for plugins, skills, rules, hooks, and MCP servers, while the Python SDK embeds the exact same runtime configured in code.</p>
+
+        <div class="diagram">
+          <div class="diagram-caption">Architecture: One Shared Runtime Across 5 Surfaces</div>
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+              <marker id="arrAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <!-- Left config box -->
+            <rect x="16" y="42" width="250" height="140" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="141" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="var(--svg-text)">~/.gemini/config/</text>
+            <text x="141" y="100" text-anchor="middle" font-size="12" fill="var(--svg-sub)">Shared Plugins &amp; OAuth</text>
+            <text x="141" y="120" text-anchor="middle" font-size="12" fill="var(--svg-sub)">Skills, Rules &amp; Hooks</text>
+            <text x="141" y="140" text-anchor="middle" font-size="12" fill="var(--svg-sub)">MCP Servers &amp; Permissions</text>
+            <text x="141" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)">Syncs across 4 interactive surfaces</text>
+
+            <!-- Connectors -->
+            <path d="M 266 78 C 325 78, 325 36, 395 36" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <path d="M 266 102 C 325 102, 325 90, 395 90" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <path d="M 266 126 C 325 126, 325 144, 395 144" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <path d="M 266 150 C 325 150, 325 198, 395 198" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+
+            <!-- 4 interactive surfaces -->
+            <rect x="402" y="14" width="398" height="44" rx="9" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="418" y="34" font-size="13" font-weight="700" fill="var(--svg-text)">Antigravity App</text>
+            <text x="418" y="50" font-size="11.5" fill="var(--svg-sub)">Desktop command center (used throughout this course)</text>
+
+            <rect x="402" y="68" width="398" height="44" rx="9" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="418" y="88" font-size="13" font-weight="700" fill="var(--svg-text)">Antigravity CLI (agy + headless -p)</text>
+            <text x="418" y="104" font-size="11.5" fill="var(--svg-sub)">Terminal TUI, plugin import, and scriptable one-shot mode</text>
+
+            <rect x="402" y="122" width="398" height="44" rx="9" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="418" y="142" font-size="13" font-weight="700" fill="var(--svg-text)">IDE Extensions</text>
+            <text x="418" y="158" font-size="11.5" fill="var(--svg-sub)">VS Code, JetBrains, Xcode, Zed</text>
+
+            <rect x="402" y="176" width="398" height="44" rx="9" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="418" y="196" font-size="13" font-weight="700" fill="var(--svg-text)">Antigravity IDE</text>
+            <text x="418" y="212" font-size="11.5" fill="var(--svg-sub)">Standalone code editor built around the agent</text>
+
+            <!-- Standalone SDK -->
+            <rect x="16" y="212" width="250" height="42" rx="9" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <text x="141" y="231" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Python SDK (google-antigravity)</text>
+            <text x="141" y="246" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Configured in code • API key / local model</text>
+          </svg>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>Install Antigravity CLI (macOS / Linux)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+        </div>
+
+        <h3>Claude Code to Antigravity Quick Mapping</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Claude Code</th><th>Antigravity</th><th>Key Difference</th></tr></thead>
+            <tbody>
+              <tr><td><code>~/.claude/</code></td><td><code>~/.gemini/config/</code></td><td>Shared across App, CLI, IDE Extensions, and IDE</td></tr>
+              <tr><td><code>.claude/</code></td><td><code>.agents/</code></td><td>Project rules, skills, and hooks</td></tr>
+              <tr><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code> / <code>GEMINI.md</code></td><td>Repo <code>CLAUDE.md</code> is not auto-read; rules walk up only</td></tr>
+              <tr><td><code>.claude/commands/</code> + <code>skills/</code></td><td><code>.agents/skills/*/SKILL.md</code></td><td>Each skill becomes <code>/&lt;skill-name&gt;</code> automatically</td></tr>
+              <tr><td><code>--dangerously-skip-permissions</code></td><td><code>Turbo</code> preset</td><td>Turns off terminal sandbox; use <code>Auto</code> instead</td></tr>
+              <tr><td><code>claude -p</code></td><td><code>agy -p</code></td><td>Headless CLI permitted on personal Pro/Ultra plans</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Software Engineering vs Knowledge Work Layout</div>
+          Toggle live under <code>Settings -&gt; General -&gt; Interface Layout</code> with zero restart. Same agent, models, permissions, skills, and MCP servers; <strong>Knowledge Work</strong> simply hides Git worktrees, diff panes, and terminals for writing or ops work.
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="s2">
+        <div class="sec-head"><span class="sec-badge">02</span><h2>Pricing &amp; The Google Workspace Catch</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Account / Plan</th><th>Models Included</th><th>Quota Reset</th><th>Important Catch</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Free / Google AI Plus</strong></td><td>Gemini 4 Hydrogen</td><td>Weekly</td><td>Includes CLI, <code>/swarm</code>, <code>/run-workflow</code>, Automations</td></tr>
+              <tr><td><strong>Google AI Pro (Free/Student Trial)</strong></td><td>Gemini 4 Hydrogen</td><td>Limited</td><td>Trials do <strong>not</strong> include Neon, Carbon, or Claude</td></tr>
+              <tr><td><strong>Paid Google AI Pro / Ultra</strong></td><td>Gemini 4 Hydrogen, Neon, Carbon + <strong>Claude Sonnet 5.5 &amp; Opus 5.5</strong></td><td>Every 5 hours (up to weekly cap)</td><td>Personal <code>@gmail.com</code> only</td></tr>
+              <tr><td><strong>Google Workspace (<code>you@company.com</code>)</strong></td><td>Tiny Starter Quota only</td><td>Limited</td><td>Paid Workspace + Gemini does <strong>not</strong> include Pro/Ultra</td></tr>
+              <tr><td><strong>Pay As You Go (GCP) / Gemini Enterprise</strong></td><td>Frontier Gemini + Enterprise models</td><td>Per-token / seat license</td><td>Google Cloud Terms, telemetry always off</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <div class="callout-title">Fix for Google Workspace Users</div>
+          Sign in with a personal <code>@gmail.com</code> on paid Pro/Ultra and turn off telemetry in <code>Settings -&gt; Account</code>, connect Workspace via <strong>Pay As You Go</strong> on a GCP project, or use <strong>Gemini Enterprise</strong>.
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="s3">
+        <div class="sec-head"><span class="sec-badge">03</span><h2>Migrate Your Claude Code Setup in One Prompt</h2></div>
+        <div class="code-block">
+          <div class="code-header"><span>Antigravity Chat</span><button class="copy-btn">Copy</button></div>
+          <pre><code>/migrate-agent-settings</code></pre>
+        </div>
+        <ul>
+          <li>Scans <code>~/.claude.json</code>, <code>.mcp.json</code>, <code>~/.claude/skills/</code>, <code>~/.claude/commands/</code>, <code>~/.claude/agents/</code>, and <code>~/.claude/CLAUDE.md</code>.</li>
+          <li>Never edits or deletes <code>~/.claude/</code>. Wraps everything into one reversible global plugin at <code>~/.gemini/config/plugins/migrated-settings/</code>.</li>
+          <li>For <code>~/.claude/plugins/</code>, run <code>agy plugin import claude</code> in the terminal.</li>
+        </ul>
+        <div class="callout amber">
+          <div class="callout-title">Three Migration Catches</div>
+          1) Repo-level <code>CLAUDE.md</code> is not natively read (mirror or rename to <code>AGENTS.md</code>). 2) Migrated MCP plugins with <code>${VAR}</code> placeholders start disabled until filled in. 3) <code>~/.claude/settings.json</code> hooks/permissions and legacy HTTP+SSE MCP servers are skipped intentionally.
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="s4">
+        <div class="sec-head"><span class="sec-badge">04</span><h2>Permissions &amp; Terminal Sandbox</h2></div>
+        <div class="callout green">
+          <div class="callout-title">Day-One Default</div>
+          Set <code>Settings (Cmd + ,) -&gt; General -&gt; Global Permissions -&gt; Permission Preset -&gt; Auto</code> once so safe commands run smoothly while destructive actions still pause for approval.
+        </div>
+
+        <div class="diagram">
+          <div class="diagram-caption">How Antigravity Evaluates Every Shell Command</div>
+          <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="285" y="10" width="250" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="410" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">Agent runs shell command</text>
+
+            <line x1="410" y1="50" x2="410" y2="76" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="240" y="80" width="340" height="42" rx="20" fill="var(--svg-box-alt)" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <text x="410" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-text)">Fits inside OS Terminal Sandbox?</text>
+
+            <!-- Yes branch -->
+            <path d="M 240 101 L 155 101 L 155 150" fill="none" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="165" y="94" font-size="11.5" font-weight="700" fill="var(--green)">YES (workspace + temp, no net)</text>
+            <rect x="20" y="156" width="275" height="72" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="157" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">Runs immediately</text>
+            <text x="157" y="200" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">Blocks ~/.ssh, .env, git credentials</text>
+            <text x="157" y="216" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">macOS sandbox-exec / Linux ns</text>
+
+            <!-- No branch -->
+            <path d="M 580 101 L 640 101 L 640 140" fill="none" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="588" y="94" font-size="11.5" font-weight="700" fill="var(--amber)">NO (network / host tool)</text>
+
+            <rect x="520" y="146" width="240" height="36" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.4"/>
+            <text x="640" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Check Permission Preset</text>
+
+            <path d="M 560 182 L 430 212" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4" marker-end="url(#arr)"/>
+            <path d="M 640 182 L 640 212" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4" marker-end="url(#arr)"/>
+            <path d="M 720 182 L 770 212" fill="none" stroke="var(--red)" stroke-width="1.4" marker-end="url(#arr)"/>
+
+            <rect x="330" y="216" width="185" height="44" rx="8" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+            <text x="422" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Default</text>
+            <text x="422" y="250" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Pause &amp; ask user</text>
+
+            <rect x="530" y="216" width="190" height="44" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="625" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Auto (Recommended)</text>
+            <text x="625" y="250" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Safe reversible auto; risky asks</text>
+
+            <rect x="732" y="216" width="80" height="44" rx="8" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.4"/>
+            <text x="772" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">Turbo</text>
+            <text x="772" y="250" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">No sandbox</text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card do">
+            <h4>sandbox-exec (Local Dev)</h4>
+            <p>Near-zero startup delay and native access to local <code>git</code>, <code>uv</code>, and <code>node</code>. Great for local developer guardrails.</p>
+          </div>
+          <div class="card dont">
+            <h4>Docker / MicroVMs (Production)</h4>
+            <p><code>sandbox-exec</code> shares the host kernel with no cgroups and is macOS-only. Always use Docker + seccomp/gVisor or microVMs for multi-tenant production.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="s5">
+        <div class="sec-head"><span class="sec-badge">05</span><h2>Models &amp; Quota Control</h2></div>
+        <h3>One-Glance Translation: Gemini 4 vs Claude 5.5 vs OpenAI GPT-6</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tier / Role</th><th>Google Antigravity (Gemini 4)</th><th>Anthropic Equivalent</th><th>OpenAI Equivalent</th><th>Workflow Tier</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fast / Cheap Worker</strong></td><td><strong>Gemini 4 Hydrogen</strong> <span class="tag tag-free">Free+</span></td><td>Claude Haiku 5.5</td><td>GPT-6.1 Terra / GPT-6 Luna</td><td><code>flash</code></td></tr>
+              <tr><td><strong>Daily Coding Driver</strong></td><td><strong>Gemini 4 Neon</strong> <span class="tag tag-paid">Pro+</span></td><td>Claude Sonnet 5.5 / Opus 5.5</td><td>GPT-6.2 Sol</td><td><code>pro</code> (default)</td></tr>
+              <tr><td><strong>Deepest Reasoning</strong></td><td><strong>Gemini 4 Carbon</strong> <span class="tag tag-paid">Pro+</span></td><td>Claude Opus 5.5 / Fable 5.2</td><td>GPT-6.2 Astra</td><td><code>pro</code> (max)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>One of Antigravity's strongest perks: <strong>Claude Sonnet 5.5 and Claude Opus 5.5 (thinking)</strong> are included inside the exact same paid Google AI Pro or Ultra plan alongside Gemini 4.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Best For</th><th>Thinking / Notes</th><th>Plan</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gemini 4 Neon</strong> <code>pro</code></td><td>Daily coding driver: repo edits, refactors, debugging</td><td>Low, Medium (default), High, Extra; 512K context</td><td><span class="tag tag-paid">Pro / Ultra</span></td></tr>
+              <tr><td><strong>Gemini 4 Hydrogen</strong> <code>flash</code></td><td>Fast everyday work, tests, workflow workers, Orchestrator executor</td><td>Low, Medium, High, Extra</td><td><span class="tag tag-free">All incl. Free</span></td></tr>
+              <tr><td><strong>Gemini 4 Carbon</strong> <code>pro</code></td><td>Hardest architecture, math, deep reasoning (slowest)</td><td>Low, Medium, High</td><td><span class="tag tag-paid">Pro / Ultra</span></td></tr>
+              <tr><td><strong>Claude Sonnet 5.5</strong></td><td>Fast Anthropic alternative; Orchestrator executor option</td><td>Thinking enabled</td><td><span class="tag tag-paid">Paid Pro+</span></td></tr>
+              <tr><td><strong>Claude Opus 5.5</strong></td><td>Second opinions, cross-model <code>/swarm</code> <code>@verifier</code></td><td>Thinking enabled; Orchestrator planner option</td><td><span class="tag tag-paid">Paid Pro+</span></td></tr>
+              <tr><td><strong>Orchestrator</strong></td><td>Frontier planner + fast executor in one turn</td><td><code>Settings -&gt; Models -&gt; Orchestrator Settings</code></td><td><span class="tag tag-paid">Pro / Ultra</span></td></tr>
+              <tr><td><strong>Nano Banana 2</strong></td><td>UI mockups, hero images, architecture visuals</td><td>Auto-invoked via <code>generate_image</code></td><td><span class="tag tag-free">Built-in</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Quota trap:</strong> Do not leave thinking on <code>Extra</code> (<code>xhigh</code>) for routine edits; leave Neon on <code>Medium</code> or <code>High</code>.</li>
+          <li><strong>Cross-model audit:</strong> Build with Gemini 4 Neon, then verify with Claude Opus 5.5 inside the same subscription.</li>
+          <li><strong>Tier mapping:</strong> Subagents and <code>/run-workflow</code> use tier names: <code>flash</code> maps to Hydrogen, <code>pro</code> maps to Neon/Carbon. Run <code>agy models</code> for exact CLI names.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="s6">
+        <div class="sec-head"><span class="sec-badge">06</span><h2>Power-User Hotkeys (macOS)</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Shortcut</th><th>Action</th><th>Shortcut</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><code>Cmd + ,</code></td><td>Open Settings</td><td><code>Cmd + D</code> / <code>Shift+D</code></td><td>Split conversations Right / Down</td></tr>
+              <tr><td><code>Opt + Cmd + /</code></td><td>Open Keyboard Shortcuts sheet</td><td><code>Cmd + Shift + M</code></td><td>Maximize side panel</td></tr>
+              <tr><td><code>Cmd + K</code></td><td>Full-text search all past chats</td><td><code>Cmd + J</code></td><td>Toggle integrated terminal</td></tr>
+              <tr><td><code>Cmd + Shift + K</code></td><td>Switch projects fast</td><td><code>Cmd + L</code> / <code>C</code></td><td>Quote or Comment on diffs / web / PDFs</td></tr>
+              <tr><td><code>Cmd + P</code> / <code>Shift+P</code></td><td>Quick-open file / Command Palette</td><td><code>Cmd + E</code></td><td>Launch <code>/btw</code> from terminal selection</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>CLI (<code>agy</code>) keys:</strong> <code>Shift + Tab</code> cycle modes · <code>Alt + J</code> jump to waiting subagent · <code>Ctrl + K</code> approve in place · <code>Alt + S</code> open <code>/swarm board</code>.</p>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section id="s7">
+        <div class="sec-head"><span class="sec-badge">07</span><h2>Gemini Live Voice Mode</h2></div>
+        <p>Click <strong>Start Voice mode</strong> in an empty prompt box, press <code>F6</code>, or run <code>/voice live</code> in the CLI.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>How It Behaves</h4>
+            <ul>
+              <li><strong>Quiet while coding:</strong> Confirms briefly and works silently unless you ask for updates.</li>
+              <li><strong>Mid-run steering:</strong> Interrupt naturally: <em>"Wait, check the tests first before editing."</em></li>
+              <li><strong>Floating dock:</strong> Switch threads while staying on the call; ending saves a Voice transcript card.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Safety Floor &amp; Limits</h4>
+            <ul>
+              <li>Approve safe prompts out loud (<em>"Allow for this project"</em>).</li>
+              <li>Destructive actions (<code>rm</code>, <code>sudo</code>, <code>git push --force</code>) still require an on-screen click.</li>
+              <li><strong>Over SSH:</strong> Run <code>agy mic-serve</code> locally + set <code>ANTIGRAVITY_MIC</code> on remote host. Local threads only.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 -->
+      <section id="s8">
+        <div class="sec-head"><span class="sec-badge">08</span><h2>Built-In Slash Commands, Planning &amp; Orchestrator</h2></div>
+        <p>Type <code>/</code> in the App or CLI to browse built-in commands plus custom <code>.agents/skills/*/SKILL.md</code> skills. You can stack commands in one prompt, such as <code>/plan /grill-me</code>.</p>
+
+        <input type="text" class="inline-filter" id="cmdFilter" placeholder="Filter 17 slash commands (e.g. swarm, free, plan)...">
+        <div class="table-wrap">
+          <table id="cmdTable">
+            <thead><tr><th>Command</th><th>What It Does</th><th>When to Use It</th><th>Plan</th></tr></thead>
+            <tbody>
+              <tr><td><code>/plan</code></td><td>Explores repo read-only and drafts a Plan artifact with a Proceed button</td><td>Non-trivial features before editing code</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/grill-me</code></td><td>Interviews you one multi-choice card at a time with (Recommended) first</td><td>Open-ended specs; stack as <code>/plan /grill-me</code></td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/btw</code></td><td>Opens a read-only fork with workspace read access; can promote to full chat</td><td>Side lookups without polluting main context</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/browser</code></td><td>Delegates UI testing and web clicks to a dedicated Flash browser subagent</td><td>Localhost app testing or no-API web flows</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/run-workflow</code></td><td>Runs a Python orchestration script (<code>phase</code>, <code>parallel</code>, JSON schema)</td><td>Repeatable pipelines, N-item audits, retry loops</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/swarm</code></td><td>Spawns named parallel workers + <code>@verifier</code> on a shared live board</td><td>Broad tasks split across files or investigation tracks</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/boost</code></td><td>Adversarial deep reasoning loop trying to break prior attempts and re-test</td><td>One hard bug, race condition, or tricky algorithm</td><td><span class="tag tag-paid">Paid</span></td></tr>
+              <tr><td><code>/teamwork</code></td><td>Scoping interview + autonomous milestone team (Sentinel, Critic, Auditor)</td><td>Multi-hour or multi-day repo migrations</td><td><span class="tag tag-paid">Paid</span></td></tr>
+              <tr><td><code>/goal</code></td><td>Stop hook blocking exit until real build and test checks pass</td><td>Overnight runs needing verified completion</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/schedule</code></td><td>One-shot timer or recurring cron wake-up inside current thread</td><td>Polling long jobs or in-thread recurring checks</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/automation</code></td><td>Interactive wizard for standing daily/weekly background tasks</td><td>Email digests, daily PR triage outside one chat</td><td><span class="tag tag-free">All (App)</span></td></tr>
+              <tr><td><code>/generative_ui</code></td><td>Generates an interactive sandboxed HTML/SVG diagram inline or side panel</td><td>Explaining architecture or visualizing data</td><td><span class="tag tag-free">All (App)</span></td></tr>
+              <tr><td><code>/compact</code></td><td>Summarizes thread into a clean checkpoint to free context window</td><td>Long sessions before the next build phase</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/learn</code></td><td>Reviews session corrections and drafts <code>learning_proposal.md</code></td><td>Persisting fixes into <code>AGENTS.md</code> or a skill</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/migrate-agent-settings</code></td><td>Wraps Claude Code/Cursor/Codex config into one reversible plugin</td><td>Day-one migration without touching <code>~/.claude/</code></td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/plugin</code></td><td>Browse, install, enable, disable, or scaffold Marketplace plugins</td><td>OAuth tools (Gmail, Linear, Figma) or skill bundles</td><td><span class="tag tag-free">All</span></td></tr>
+              <tr><td><code>/antigravity-guide</code></td><td>Answers Antigravity config and CLI questions from official docs</td><td>Quick settings/flag lookup inside chat</td><td><span class="tag tag-free">All</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Orchestrator (Planner + Executor in One Turn)</h3>
+        <div class="diagram">
+          <div class="diagram-caption">Orchestrator Sequence: Frontier Planner + Fast Executor</div>
+          <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg">
+            <!-- Actors -->
+            <rect x="30" y="12" width="120" height="36" rx="8" fill="var(--svg-box-alt)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="90" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">User</text>
+
+            <rect x="280" y="12" width="210" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="385" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">Planner (Neon / Opus 5.5)</text>
+
+            <rect x="570" y="12" width="225" height="36" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+            <text x="682" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">Executor (Hydrogen / Sonnet)</text>
+
+            <!-- Lifelines -->
+            <line x1="90" y1="48" x2="90" y2="255" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <line x1="385" y1="48" x2="385" y2="255" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <line x1="682" y1="48" x2="682" y2="255" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+            <!-- Messages -->
+            <line x1="90" y1="78" x2="378" y2="78" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <text x="235" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">1. Task prompt</text>
+
+            <rect x="394" y="88" width="165" height="24" rx="5" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+            <text x="476" y="104" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Read-only exploration &amp; plan</text>
+
+            <line x1="385" y1="128" x2="675" y2="128" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <text x="530" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">2. Hand off concrete steps</text>
+
+            <rect x="690" y="138" width="122" height="24" rx="5" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+            <text x="751" y="154" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Edit files &amp; run tests</text>
+
+            <!-- Alt box -->
+            <rect x="355" y="170" width="360" height="52" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="366" y="185" font-size="10.5" font-weight="700" fill="var(--amber)">IF VERIFICATION FAILS TWICE</text>
+            <line x1="682" y1="198" x2="392" y2="198" stroke="var(--amber)" stroke-width="1.4" marker-end="url(#arr)"/>
+            <text x="536" y="194" text-anchor="middle" font-size="11" fill="var(--svg-text)">Return failure state -&gt; Repair plan &amp; resume</text>
+
+            <line x1="682" y1="238" x2="392" y2="238" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="385" y1="248" x2="97" y2="248" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="240" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="var(--green)">3. Verified summary</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 9 -->
+      <section id="s9">
+        <div class="sec-head"><span class="sec-badge">09</span><h2>Browser Use: Built-In vs Live Chrome</h2></div>
+        <p><strong>What it is:</strong> Visual and DOM browser automation via Antigravity's built-in <code>/browser</code> side panel or your real Chrome window via <code>chrome-devtools-mcp --autoConnect</code>.</p>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="b-compare">How They Differ</button>
+            <button class="tab-btn" data-tab="b-setup">30-Second Chrome Setup</button>
+            <button class="tab-btn" data-tab="b-prompts">Live YouTube Demo Prompts</button>
+          </div>
+          <div class="tab-panel active" id="b-compare">
+            <ul>
+              <li><strong>Versus an official API:</strong> Always use an API when one exists (YouTube descriptions have an API; <strong>pinned comments do not</strong>).</li>
+              <li><strong>Versus Playwright scripts:</strong> No brittle CSS selectors to maintain; a Gemini Flash browser agent adapts to minor UI changes live.</li>
+              <li><strong>Built-in <code>/browser</code>:</strong> Fastest, zero setup, parallel tabs, zero focus theft, persistent cookie profile. Cannot see your existing Chrome tabs or run Lighthouse/heap profiling.</li>
+              <li><strong>Live Chrome MCP:</strong> Attaches to your logged-in Chrome tabs, extensions, Lighthouse audits, and <code>evaluate_script</code>. Never prefix with <code>/browser</code>; delegate to a Flash subagent.</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="b-setup">
+            <ol>
+              <li>Open <code>chrome://inspect/#remote-debugging</code> in Chrome (<code>v144+</code>) and check <strong>Allow remote debugging for this browser instance</strong>.</li>
+              <li>Add <code>02-browser-use/mcp_config.chrome.json</code> to <code>~/.gemini/config/mcp_config.json</code>:</li>
+            </ol>
+            <div class="code-block">
+              <div class="code-header"><span>02-browser-use/mcp_config.chrome.json</span><button class="copy-btn">Copy</button></div>
+              <pre><code>{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+          <div class="tab-panel" id="b-prompts">
+            <div class="code-block">
+              <div class="code-header"><span>Built-in /browser prompt (isolated profile)</span><button class="copy-btn">Copy</button></div>
+              <pre><code>/browser Open my YouTube channel videos page. For the 3 most recent videos, check if there is already a pinned comment. Skip any video that already has one. Otherwise, post this exact comment, pin it, and verify the Pinned badge before moving to the next video:
+
+Build real AI software and systems with coding agents: https://aiengineer.co</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>Live Chrome MCP prompt (no /browser prefix)</span><button class="copy-btn">Copy</button></div>
+              <pre><code>Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my currently open localhost tab, check the console for errors, and summarize any failed network requests.</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card do">
+            <h4>When to Use</h4>
+            <ul>
+              <li><code>/browser</code>: Localhost testing, visual checks, fast parallel web runs with zero setup.</li>
+              <li>Live Chrome: Existing cookies/extensions, Lighthouse LCP, memory leaks, console/network inspection.</li>
+            </ul>
+          </div>
+          <div class="card dont">
+            <h4>When Not to Use</h4>
+            <ul>
+              <li>A REST/GraphQL API or CLI already exists.</li>
+              <li>Static docs lookups (<code>search_web</code> or <code>curl</code> is faster and cheaper).</li>
+              <li>OS-level desktop automation outside browser and files (not supported).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10 -->
+      <section id="s10">
+        <div class="sec-head"><span class="sec-badge">10</span><h2>Review Pane, External Tools &amp; MCP Apps</h2></div>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Review Pane</h4>
+            <p>Switch between <code>Uncommitted</code>, <code>Branch</code>, <code>Agent Edits</code>, or single-turn diffs. Hover any line and click <code>+</code> for inline PR comments; click Commit with an empty box to auto-generate the commit message. CLI: <code>/diff</code> + <code>C</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Marketplace Plugins</h4>
+            <p>One-click OAuth for Gmail, Google Docs, Sheets, Slides, Drive, Calendar, Linear, Figma, and Cloudflare. Syncs automatically between App and CLI. Gmail pauses for confirmation before sending.</p>
+          </div>
+          <div class="card">
+            <h4>MCP Apps (v2.34+)</h4>
+            <p>MCP tools render interactive HTML UIs inline in chat (up to 800px), in the side panel (<code>aux_pane</code>), full-page (<code>global</code>), or as custom file viewers (<code>file</code>). Scaffold with <code>/mcp-app-development</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11 -->
+      <section id="s11">
+        <div class="sec-head"><span class="sec-badge">11</span><h2>Dynamic Workflows (<code>/run-workflow</code>)</h2></div>
+        <p><strong>What it is:</strong> A plain Python script running on Antigravity's bundled Python runtime (<span class="tag tag-free">All plans incl. Free</span>). Python handles deterministic work (<code>git</code>, <code>gh</code>, loops, filtering, sorting); <code>agent()</code> calls full Antigravity agents that return structured JSON on your existing plan with no API key or SDK setup. Think of it as a <strong>saved <code>Makefile</code> for coding agents</strong>.</p>
+
+        <div class="grid-3">
+          <div class="card pillar">
+            <h4>1. Repeatable</h4>
+            <p>Save the Python script once and every run executes the exact same steps, models, and checks instead of relying on how an agent interprets a prompt that day.</p>
+          </div>
+          <div class="card pillar">
+            <h4>2. More Reliable</h4>
+            <p>Python controls the list, loop, and JSON schema gates so the agent cannot skip item 14 of 20, drift off rules, or forget to stop after 2 retries.</p>
+          </div>
+          <div class="card pillar">
+            <h4>3. Saves Money &amp; Quota</h4>
+            <p>Python runs discovery, filtering, and sorting at <strong>0 tokens</strong>, fans out cheap <code>flash</code> workers on 1-item contexts, and calls <code>pro</code> only when flagged.</p>
+          </div>
+        </div>
+
+        <div class="diagram">
+          <div class="diagram-caption">Cost &amp; Flow Comparison: Auditing 20 Files or Triaging 20 GitHub Issues</div>
+          <svg viewBox="0 0 820 278" xmlns="http://www.w3.org/2000/svg">
+            <!-- Row 1: Normal Chat -->
+            <text x="16" y="24" font-size="12" font-weight="700" fill="var(--red)">NORMAL CHAT (MAIN MODEL)</text>
+            <rect x="16" y="34" width="788" height="44" rx="8" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.2"/>
+            <text x="32" y="54" font-size="12.5" font-weight="700" fill="var(--svg-text)">1 Frontier Model reads item 1 -&gt; 2 -&gt; 3 ... -&gt; 20 in one snowballing thread</text>
+            <text x="32" y="70" font-size="11.5" fill="var(--svg-sub)">20+ expensive turns • growing context re-sent every turn • prone to skimming by item 15</text>
+
+            <!-- Row 2: Subagents -->
+            <text x="16" y="104" font-size="12" font-weight="700" fill="var(--amber)">CHAT + SUBAGENTS</text>
+            <rect x="16" y="114" width="788" height="44" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.2"/>
+            <text x="32" y="134" font-size="12.5" font-weight="700" fill="var(--svg-text)">Main model launches 20 workers -&gt; wakes repeatedly to read 20 prose essays &amp; sort by hand</text>
+            <text x="32" y="150" font-size="11.5" fill="var(--svg-sub)">20 workers + repeated expensive main-model wake-ups • unstructured prose • ad-hoc every run</text>
+
+            <!-- Row 3: Dynamic Workflow -->
+            <text x="16" y="184" font-size="12" font-weight="700" fill="var(--green)">DYNAMIC WORKFLOW (/run-workflow)</text>
+            <rect x="16" y="194" width="185" height="66" rx="9" fill="var(--svg-box)" stroke="var(--green)" stroke-width="1.5"/>
+            <text x="108" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">1. Python Discovery</text>
+            <text x="108" y="233" text-anchor="middle" font-size="11" fill="var(--svg-sub)">git diff / gh issue list</text>
+            <text x="108" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">0 TOKENS</text>
+
+            <line x1="201" y1="227" x2="225" y2="227" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="232" y="194" width="210" height="66" rx="9" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+            <text x="337" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">2. parallel() Flash</text>
+            <text x="337" y="233" text-anchor="middle" font-size="11" fill="var(--svg-sub)">20 isolated 1-item workers</text>
+            <text x="337" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">CHEAP + STRICT JSON</text>
+
+            <line x1="442" y1="227" x2="466" y2="227" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="473" y="194" width="142" height="66" rx="9" fill="var(--svg-box)" stroke="var(--green)" stroke-width="1.5"/>
+            <text x="544" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Python Filter</text>
+            <text x="544" y="233" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Keep flagged only</text>
+            <text x="544" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">0 TOKENS</text>
+
+            <line x1="615" y1="227" x2="639" y2="227" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+
+            <rect x="646" y="194" width="158" height="66" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="725" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">3. Conditional Pro</text>
+            <text x="725" y="233" text-anchor="middle" font-size="11" fill="var(--svg-sub)">0 calls if all clean</text>
+            <text x="725" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">1 CALL IF FLAGGED</text>
+          </svg>
+        </div>
+
+        <h3>How Is This Different to Prompts, Skills, Subagents, or Normal Scripts?</h3>
+        <ul>
+          <li><strong>Versus a prompt or skill:</strong> Prompts and skills are markdown guidelines interpreted probabilistically. Workflows enforce exact Python loops and JSON schemas every time.</li>
+          <li><strong>Versus subagents in chat:</strong> Subagents return free-form prose to your expensive main model. Workflows isolate workers behind schemas and keep your main model asleep until Python finishes.</li>
+          <li><strong>Versus a normal Python script:</strong> Standalone scripts need API keys, separate billing, and your own tool loop. Inside <code>/run-workflow</code>, every <code>agent()</code> call has full Antigravity tools on your existing plan.</li>
+        </ul>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="wf-pr">pr_audit.py (Map-Reduce)</button>
+            <button class="tab-btn" data-tab="wf-triage">GitHub Issue Triage (25 lines)</button>
+            <button class="tab-btn" data-tab="wf-loop">build_loop.py (Fix Loop)</button>
+          </div>
+          <div class="tab-panel active" id="wf-pr">
+            <p>Deterministic Python git discovery + filtering -&gt; parallel Flash diff audit -&gt; conditional Pro verdict.</p>
+            <div class="code-block">
+              <div class="code-header"><span>03-dynamic-workflows/pr_audit.py (core structure)</span><button class="copy-btn">Copy</button></div>
+              <pre><code># Run via: /run-workflow Run 03-dynamic-workflows/pr_audit.py with base="HEAD~1"
+import json, shlex, subprocess
+from pathlib import Path
+
+base = args.get("base", "main")
+phase("1. Discover changed files (Python, 0 tokens)")
+repo_root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+raw = subprocess.check_output(
+    ["git", "diff", "-z", "--name-only", "--diff-filter=ACMR", base, "--"],
+    cwd=repo_root, text=True, encoding="utf-8", errors="replace",
+)
+files = [p for p in raw.split("\0") if p and (repo_root / p).is_file() and (repo_root / p).stat().st_size &lt;= 150_000]
+
+phase(f"2. Audit {len(files)} file(s) in parallel (Flash)")
+results = await parallel(files, lambda path: agent(
+    f"Run `git -C {shlex.quote(str(repo_root))} diff {shlex.quote(base)} -- {shlex.quote(path)}`. "
+    "Flag real bugs introduced by this diff only.",
+    type_name="research", model="flash", role=f"Audit {path}",
+    schema={
+        "type": "object",
+        "properties": {
+            "severity": {"type": "string", "enum": ["clean", "warning", "blocker"]},
+            "issues": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["severity", "issues"],
+    },
+))
+
+flagged = [{"file": p, **r} for p, r in zip(files, results) if r["severity"] != "clean"]
+if not flagged:
+    log("Verdict: SHIP (0 Pro tokens spent).")
+else:
+    phase("3. Synthesize PR verdict (Pro)")
+    verdict = await agent(f"Synthesize findings:\n{json.dumps(flagged, indent=2)}",
+        type_name="research", model="pro", role="Synthesize PR verdict",
+        schema={"type": "object", "properties": {"verdict": {"type": "string"}, "summary": {"type": "string"}}, "required": ["verdict", "summary"]})
+    log(f"Verdict: {verdict['verdict'].upper()}: {verdict['summary']}")</code></pre>
+            </div>
+          </div>
+          <div class="tab-panel" id="wf-triage">
+            <p>Included in <code>03-dynamic-workflows/issue_triage.py</code> and tested on <code>owainlewis/machinist</code>: 10 open issues deeply audited against the codebase in 2 minutes, catching 1 obsolete issue and 2 quick-win bugs with exact file paths.</p>
+            <div class="code-block">
+              <div class="code-header"><span>03-dynamic-workflows/issue_triage.py (run via /run-workflow)</span><button class="copy-btn">Copy</button></div>
+              <pre><code># /run-workflow Run 03-dynamic-workflows/issue_triage.py with limit=10
+import json, subprocess
+
+issues = json.loads(subprocess.check_output(
+    ["gh", "issue", "list", "--limit", "10", "--json", "number,title,body"], text=True
+))
+
+results = await parallel(issues, lambda i: agent(
+    f"Check if issue #{i['number']} still reproduces in this repo:\n{i['title']}\n{i['body']}",
+    type_name="research", model="flash", role=f"Triage #{i['number']}",
+    schema={
+        "type": "object",
+        "properties": {
+            "status": {"type": "string", "enum": ["valid_open", "already_fixed", "needs_clarification"]},
+            "likely_file": {"type": "string"},
+            "effort": {"type": "string", "enum": ["small", "medium", "large"]},
+            "summary": {"type": "string"},
+        },
+        "required": ["status", "likely_file", "effort", "summary"],
+    },
+))
+
+for issue, r in zip(issues, results):
+    if r["status"] == "valid_open" and r["effort"] == "small":
+        log(f"QUICK WIN #{issue['number']} [{r['likely_file']}]: {r['summary']}")</code></pre>
+            </div>
+          </div>
+          <div class="tab-panel" id="wf-loop">
+            <p>Persistent multi-turn <code>builder = agent(...)</code> keeps memory across fix rounds while 3 fresh parallel <code>flash</code> reviewers gate <code>approved: true</code>.</p>
+            <div class="diagram">
+              <div class="diagram-caption">build_loop.py Flow</div>
+              <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="56" width="128" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+                <text x="76" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">1. Plan</text>
+                <text x="76" y="93" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">research / inherit</text>
+
+                <line x1="140" y1="80" x2="165" y2="80" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+                <rect x="172" y="56" width="145" height="48" rx="8" fill="var(--svg-box)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="244" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2. Builder (stateful)</text>
+                <text x="244" y="93" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">implements &amp; tests</text>
+
+                <line x1="317" y1="80" x2="352" y2="30" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="317" y1="80" x2="352" y2="80" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="317" y1="80" x2="352" y2="130" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+                <rect x="358" y="10" width="165" height="36" rx="7" fill="var(--green-soft)" stroke="var(--green)"/>
+                <text x="440" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">3a. Correctness (flash)</text>
+                <rect x="358" y="62" width="165" height="36" rx="7" fill="var(--green-soft)" stroke="var(--green)"/>
+                <text x="440" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">3b. Security (flash)</text>
+                <rect x="358" y="114" width="165" height="36" rx="7" fill="var(--green-soft)" stroke="var(--green)"/>
+                <text x="440" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">3c. Simplicity (flash)</text>
+
+                <line x1="523" y1="28" x2="562" y2="75" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="523" y1="80" x2="562" y2="80" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="523" y1="132" x2="562" y2="85" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+                <rect x="568" y="58" width="112" height="44" rx="20" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.4"/>
+                <text x="624" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">All approved?</text>
+
+                <line x1="680" y1="80" x2="714" y2="80" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arr)"/>
+                <text x="696" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green)">Yes</text>
+
+                <rect x="720" y="60" width="88" height="40" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+                <text x="764" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">Done</text>
+
+                <!-- Loop back -->
+                <path d="M 624 102 L 624 162 L 244 162 L 244 110" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+                <text x="434" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">No (up to 2 fix rounds) -&gt; Builder fixes blockers &amp; re-tests</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card do">
+            <h4>When to Use Workflows</h4>
+            <ul>
+              <li>You have N items that each need codebase judgment (issue triage, PR sweeps, docs/dependency audits).</li>
+              <li>You want a saved team ritual with identical steps, models, and JSON checks every run.</li>
+              <li>You want hard retry loops and zero wasted main-model babysitting.</li>
+            </ul>
+          </div>
+          <div class="card dont">
+            <h4>When Not to Use Workflows</h4>
+            <ul>
+              <li>Normal 1-to-3 file edits (use chat).</li>
+              <li>Open-ended multi-agent discussion (use <code>/swarm</code>).</li>
+              <li>Jobs plain Python/grep can solve without an LLM.</li>
+              <li>Headless CI or cron outside Antigravity (use <code>agy -p</code> or Python SDK).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 12 -->
+      <section id="s12">
+        <div class="sec-head"><span class="sec-badge">12</span><h2>Multi-Agent Architecture: Swarm, Boost, Teamwork &amp; Cross-Project</h2></div>
+
+        <div class="diagram">
+          <div class="diagram-caption">Decision Tree: Which Multi-Agent Mode to Pick</div>
+          <svg viewBox="0 0 820 285" xmlns="http://www.w3.org/2000/svg">
+            <rect x="315" y="10" width="190" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="410" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">What kind of job?</text>
+
+            <path d="M 355 46 L 200 78" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M 465 46 L 620 78" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="105" y="82" width="190" height="34" rx="17" fill="var(--svg-box-alt)" stroke="var(--svg-stroke)"/>
+            <text x="200" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">One focused task</text>
+
+            <rect x="525" y="82" width="190" height="34" rx="17" fill="var(--svg-box-alt)" stroke="var(--svg-stroke)"/>
+            <text x="620" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Multi-part task</text>
+
+            <!-- Left leaves -->
+            <line x1="150" y1="116" x2="90" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="200" y1="116" x2="200" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="250" y1="116" x2="310" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+            <rect x="14" y="158" width="136" height="62" rx="8" fill="var(--svg-box)" stroke="var(--accent)"/>
+            <text x="82" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Orchestrator</text>
+            <text x="82" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">Everyday feature/fix</text>
+            <text x="82" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--purple)">Pro+</text>
+
+            <rect x="158" y="158" width="118" height="62" rx="8" fill="var(--purple-soft)" stroke="var(--purple)"/>
+            <text x="217" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">/boost</text>
+            <text x="217" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">1 hard bug / race</text>
+            <text x="217" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--purple)">Paid</text>
+
+            <rect x="284" y="158" width="118" height="62" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+            <text x="343" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Subagent /btw</text>
+            <text x="343" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">Quick side lookup</text>
+            <text x="343" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green)">Free</text>
+
+            <!-- Right leaves -->
+            <line x1="560" y1="116" x2="465" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="600" y1="116" x2="575" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="640" y1="116" x2="680" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="680" y1="116" x2="765" y2="152" stroke="var(--svg-stroke)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+            <rect x="412" y="158" width="102" height="62" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+            <text x="463" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">/run-workflow</text>
+            <text x="463" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">Loop / N items</text>
+            <text x="463" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green)">Free</text>
+
+            <rect x="522" y="158" width="98" height="62" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+            <text x="571" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">/swarm</text>
+            <text x="571" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">Peers + board</text>
+            <text x="571" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green)">Free</text>
+
+            <rect x="628" y="158" width="94" height="62" rx="8" fill="var(--purple-soft)" stroke="var(--purple)"/>
+            <text x="675" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">/teamwork</text>
+            <text x="675" y="196" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">Multi-day</text>
+            <text x="675" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--purple)">Paid</text>
+
+            <rect x="730" y="158" width="80" height="62" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+            <text x="770" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Sidebar</text>
+            <text x="770" y="196" text-anchor="middle" font-size="10" fill="var(--svg-sub)">Other repos</text>
+            <text x="770" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green)">Free</text>
+
+            <text x="410" y="262" text-anchor="middle" font-size="12" fill="var(--svg-sub)">Rule of thumb: /boost = hard problem · /swarm = broad problem · /run-workflow = repeatable Python loop · /teamwork = multi-day campaign</text>
+          </svg>
+        </div>
+
+        <h3>Swarm (<code>/swarm</code>) + Cross-Model Verification</h3>
+        <p>Available on <strong>all plans including Free</strong>. Idle workers sleep at zero token cost until <code>@mentioned</code>, can work in isolated working copies so edits do not collide, and let you pin <code>@verifier</code> to <strong>Claude Opus 5.5</strong> to audit Gemini 4 Neon's diffs.</p>
+
+        <div class="diagram">
+          <div class="diagram-caption">Swarm Shared Message Board Architecture</div>
+          <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="76" width="168" height="54" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="100" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">Coordinator</text>
+            <text x="100" y="117" text-anchor="middle" font-size="11" fill="var(--svg-sub)">Your main thread</text>
+
+            <line x1="184" y1="103" x2="254" y2="103" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrAccent)"/>
+            <text x="219" y="95" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">public briefs</text>
+
+            <rect x="260" y="54" width="215" height="98" rx="12" fill="var(--svg-box-alt)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="367" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-text)">Shared Message Board</text>
+            <text x="367" y="114" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">@mentions wake sleeping workers</text>
+            <text x="367" y="132" text-anchor="middle" font-size="11" fill="var(--accent)">Board · Members · Graph (Alt+S CLI)</text>
+
+            <!-- Workers -->
+            <line x1="475" y1="78" x2="555" y2="34" stroke="var(--svg-stroke)" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="475" y1="103" x2="555" y2="86" stroke="var(--svg-stroke)" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="475" y1="126" x2="555" y2="140" stroke="var(--purple)" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="562" y="12" width="242" height="40" rx="8" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+            <text x="683" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">@api-worker (Gemini 4 Neon)</text>
+
+            <rect x="562" y="66" width="242" height="40" rx="8" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+            <text x="683" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">@ui-worker (Gemini 4 Neon)</text>
+
+            <rect x="562" y="120" width="242" height="44" rx="8" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.5"/>
+            <text x="683" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">@verifier (Claude Opus 5.5)</text>
+            <text x="683" y="156" text-anchor="middle" font-size="10.5" fill="var(--purple)">Cross-model diff audit + tests</text>
+
+            <rect x="260" y="168" width="215" height="28" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 3"/>
+            <text x="367" y="186" text-anchor="middle" font-size="11" font-weight="600" fill="var(--amber)">@monitor wakes only if stalled</text>
+          </svg>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>Swarm Demo Prompt (Cross-Model Verification)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>/swarm Add tests for module A and module B. Give each module its own worker, run @verifier on Claude Opus 5.5 to audit both diffs for edge cases, and run the full test suite.</code></pre>
+        </div>
+
+        <h3>Cross-Project Setup (Avoid the Mega-Project Trap)</h3>
+        <p>Do <strong>not</strong> dump N unrelated repos into one Multi-Folder Project (causes <code>AGENTS.md</code> rule bleed into the 20K budget and noisy worktrees). Keep <strong>one Project per repo</strong>, share skills via <code>~/.gemini/config/skills.json</code>, and dispatch sidebar worker threads into other repos.</p>
+        <div class="code-block">
+          <div class="code-header"><span>04-multi-project-config/skills.json</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
+  "entries": [
+    {
+      "path": "/Users/yourname/Code/github/yourname/shared-ops/skills",
+      "exclude": ["marketing-only-skill"]
+    }
+  ]
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 13 -->
+      <section id="s13">
+        <div class="sec-head"><span class="sec-badge">13</span><h2><code>AGENTS.md</code>, Rules, <code>/learn</code> &amp; JSON Hooks</h2></div>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Rules</h4>
+            <p>Always-on guardrails (<code>AGENTS.md</code>, <code>.agents/rules/*.md</code>). Loaded automatically into context.</p>
+          </div>
+          <div class="card">
+            <h4>Skills</h4>
+            <p>On-demand multi-step playbooks (<code>SKILL.md</code>). Automatically become <code>/&lt;skill-name&gt;</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Workflows</h4>
+            <p>Deterministic Python scripts (<code>/run-workflow</code>) for loops, fan-out, and JSON gates.</p>
+          </div>
+        </div>
+
+        <div class="callout red">
+          <div class="callout-title">3 Silent Rules Traps</div>
+          <ol style="margin-bottom:0">
+            <li><code>.agents/rules/*.md</code> <strong>must</strong> start with YAML frontmatter (<code>trigger: always_on | model_decision | glob | manual</code>). Missing or camelCase triggers (<code>alwaysOn</code>) are silently dropped. (<code>AGENTS.md</code> uses no frontmatter.)</li>
+            <li>Directory scanning is <strong>one level deep</strong>. Rules walk <strong>up</strong> from CWD to repo root, never down into subdirectories.</li>
+            <li>Rules cap at <strong>24 KB/file</strong> and <strong>20,000 tokens total</strong>, auto-demoting oversized files to pointers.</li>
+          </ol>
+        </div>
+
+        <p><strong>JSON Lifecycle Hooks (<code>.agents/hooks.json</code>):</strong> Three breaking differences from Claude Code hooks: live in <code>.agents/hooks.json</code> (not <code>settings.json</code>), match <strong>snake_case</strong> tool names (<code>run_command</code>, <code>edit_file</code>), and control allow/deny via <strong>JSON on stdout</strong> (<code>{}</code> or <code>{"decision":"deny"}</code>) rather than exit code 2.</p>
+      </section>
+
+      <!-- SECTION 14 -->
+      <section id="s14">
+        <div class="sec-head"><span class="sec-badge">14</span><h2>Phone Access, Remote Agents, Sidecars &amp; CLI (<code>agy</code>)</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Phone PWA &amp; Remote Execution</h4>
+            <ul>
+              <li>Open <code>antigravity.google.com</code> -&gt; <strong>Share -&gt; Add to Home Screen</strong>.</li>
+              <li><strong>Remote Control (Mac awake):</strong> Drives your local Mac repos via <code>agy remote-control start --name "my-mac"</code>.</li>
+              <li><strong>Remote Agents (Mac closed, Pro/Ultra):</strong> Runs Neon in Google's cloud on GitHub repos and Drive files.</li>
+              <li><strong>SSH hosts:</strong> 64-bit Linux only (no macOS host).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Antigravity CLI (<code>agy</code>)</h4>
+            <ul>
+              <li>Exact same core engine as App; syncs plugins, skills, and permissions bidirectionally.</li>
+              <li>Hand off sessions between CLI and App via <code>/resume</code> -&gt; <strong>Other</strong> tab.</li>
+              <li>Headless <code>agy -p</code> is officially permitted on personal Pro/Ultra plans (even called from Claude Code).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Headless CLI &amp; Remote Control</span><button class="copy-btn">Copy</button></div>
+          <pre><code># Headless one-shot on Pro/Ultra quota
+agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestrator (Neon)"
+
+# Start Remote Control for your phone PWA
+agy remote-control start --name "my-mac"</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 15 -->
+      <section id="s15">
+        <div class="sec-head"><span class="sec-badge">15</span><h2>Antigravity Python SDK vs <code>agy -p</code> vs <code>/run-workflow</code> vs Google ADK</h2></div>
+        <div class="callout">
+          <div class="callout-title">One-Line Mental Model</div>
+          <strong>Antigravity SDK is to Google ADK what the Claude Agent SDK is to LangGraph.</strong> Batteries-included coding harness ready out of the box instead of building custom agent graphs from scratch.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tool</th><th>Where It Runs</th><th>Billing / Auth</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><strong><code>/run-workflow</code></strong></td><td>Inside Antigravity App / CLI</td><td>Existing plan (incl. Free)</td><td>Interactive repeatable dev pipelines and parallel Flash audits</td></tr>
+              <tr><td><strong><code>agy -p</code></strong></td><td>Any terminal / shell script</td><td>Personal Pro/Ultra quota</td><td>Quick headless shell one-liners (even from Claude Code)</td></tr>
+              <tr><td><strong>Python SDK</strong></td><td>CI, cron, servers, offline</td><td><code>GEMINI_API_KEY</code>, Vertex AI, or local Gemma 4 / Ollama</td><td>GitHub Actions PR gates, backend bots, Pydantic schemas, custom Python tools</td></tr>
+              <tr><td><strong>Google ADK</strong></td><td>Production backends</td><td><code>GEMINI_API_KEY</code> / Vertex AI</td><td>Custom multi-agent orchestration graphs built from scratch</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>05-python-sdk/pr_auditor.py (run with: uv run --with google-antigravity --with pydantic python 05-python-sdk/pr_auditor.py)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>import asyncio
+import pydantic
+from google.antigravity import Agent, CapabilitiesConfig, LocalAgentConfig
+from google.antigravity.types import BuiltinTools
+
+
+class AuditReport(pydantic.BaseModel):
+    summary: str
+    risks: list[str]
+    quick_wins: list[str]
+
+
+async def main() -&gt; None:
+    config = LocalAgentConfig(
+        system_instructions="You are a pragmatic staff engineer auditing a repository.",
+        capabilities=CapabilitiesConfig(
+            enabled_tools=BuiltinTools.read_only()
+            + [BuiltinTools.LIST_DIR, BuiltinTools.FIND_FILE, BuiltinTools.SEARCH_DIR]
+        ),
+        response_schema=AuditReport,
+    )
+
+    async with Agent(config) as agent:
+        response = await agent.chat(
+            "Inspect this repository and return the top risks and quick wins."
+        )
+        report = await response.structured_output()
+        if not report:
+            raise RuntimeError(f"No structured output returned: {await response.text()}")
+        print("Summary:", report["summary"])
+        print("Risks:", report["risks"])
+        print("Quick wins:", report["quick_wins"])
+
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 16 -->
+      <section id="s16">
+        <div class="sec-head"><span class="sec-badge">16</span><h2>The Honest Verdict: Antigravity vs Claude Code</h2></div>
+        <div class="grid-2">
+          <div class="card do">
+            <h4>Where Antigravity Wins</h4>
+            <ul>
+              <li>Gemini Live Voice mode with real mid-run steering and voice approvals.</li>
+              <li>Built-in parallel Flash <code>/browser</code> + 30-second live Chrome <code>--autoConnect</code>.</li>
+              <li>Free <code>/run-workflow</code> Python orchestration and free <code>/swarm</code> board.</li>
+              <li>Claude Sonnet 5.5 and Opus 5.5 included inside the same paid plan.</li>
+              <li>Cross-project sidebar worker threads via <code>ConversationService</code>.</li>
+            </ul>
+          </div>
+          <div class="card dont">
+            <h4>Where It Still Falls Short</h4>
+            <ul>
+              <li>Google Workspace billing wall (needs personal <code>@gmail.com</code> for Pro/Ultra).</li>
+              <li>No OS-level computer use outside browser and workspace files.</li>
+              <li>SSH host support is 64-bit Linux only (no macOS host).</li>
+              <li><code>sandbox-exec</code> is local dev only, not multi-tenant production.</li>
+              <li>Python SDK is not covered by consumer Pro/Ultra plans.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout green">
+          <div class="callout-title">Bottom Line</div>
+          You do not have to pick one. Use Antigravity as your multi-agent workbench for Voice, browser verification, and Python review loops, or stay in Claude Code and call <code>agy -p</code> whenever you want Gemini 4 Neon.
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  // Theme toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('ag-course-theme');
+  if (savedTheme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = 'Light';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('ag-course-theme', 'light');
+      themeBtn.textContent = 'Dark';
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('ag-course-theme', 'dark');
+      themeBtn.textContent = 'Light';
+    }
+  });
+
+  // Reading progress & active nav spy
+  const progressBar = document.getElementById('progressBar');
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('#navList a'));
+
+  function onScroll() {
+    const doc = document.documentElement;
+    const pct = (window.scrollY / Math.max(1, doc.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+    let current = sections[0]?.id;
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 110) current = sec.id;
+    }
+    for (const link of navLinks) {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Sidebar search filter
+  const navSearch = document.getElementById('navSearch');
+  navSearch.addEventListener('input', () => {
+    const q = navSearch.value.trim().toLowerCase();
+    for (const li of document.querySelectorAll('#navList .nav-item')) {
+      li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none';
+    }
+  });
+
+  // Slash command table filter
+  const cmdFilter = document.getElementById('cmdFilter');
+  const cmdRows = Array.from(document.querySelectorAll('#cmdTable tbody tr'));
+  cmdFilter.addEventListener('input', () => {
+    const q = cmdFilter.value.trim().toLowerCase();
+    for (const row of cmdRows) {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    }
+  });
+
+  // Interactive tabs
+  for (const group of document.querySelectorAll('[data-tabs]')) {
+    const buttons = group.querySelectorAll('.tab-btn');
+    const panels = group.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        group.querySelector('#' + btn.dataset.tab).classList.add('active');
+      });
+    });
+  }
+
+  // Copy buttons
+  for (const btn of document.querySelectorAll('.copy-btn')) {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.code-block').querySelector('pre').innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1400);
+      } catch {
+        btn.textContent = 'Failed';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+      }
+    });
+  }
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('sidebar');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  mobileBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  navLinks.forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+</script>
+</body>
+</html>
