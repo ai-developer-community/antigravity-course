@@ -284,17 +284,25 @@ sequenceDiagram
 
 ## 11. Dynamic Workflows (`/run-workflow`)
 
-Available on **all plans including Free**. Antigravity runs a real Python script on a bundled Python runtime with `phase()`, `parallel()`, `pipeline()`, persistent multi-turn agents, and JSON Schema outputs via the child agent's structured `finish` tool. Never run these scripts directly with `python3`: `/run-workflow` executes them on the bundled runtime and injects `args`, `phase`, `agent`, `parallel`, `log`, and top-level `await`.
+Available on **all plans including Free**. Dynamic Workflows let you run Antigravity agents from a plain Python script: Python handles deterministic work like running `git` or `gh`, looping, filtering, and sorting, while `agent()` calls full Antigravity agents that return structured JSON on your existing plan with no API key or SDK setup. Think of it as a **saved `Makefile` for coding agents**.
 
-### Why deterministic workflows save you tokens and money
+Never run these scripts directly with `python3`: `/run-workflow` executes them on Antigravity's bundled Python runtime and injects `args`, `phase`, `agent`, `parallel`, `log`, and top-level `await`.
 
-The rule is simple: **let Python handle deterministic plumbing, and spend LLM tokens only on judgment.** Compared to asking one Frontier model in a long chat thread to "check every changed file, review it from 3 angles, and loop until clean", a deterministic Python workflow cuts token burn, quota usage, and latency in five concrete ways:
+### Why use it instead of chat, skills, or subagents
 
-- **Zero tokens spent on plumbing:** Python runs `git diff`, filters out binaries, lockfiles, and oversized files, tracks retry counts, and aggregates results in milliseconds with zero model calls.
-- **Model tiering by default:** Fan out cheap, fast `flash` agents in `parallel()` for per-file audits or review passes, and reserve a heavier `pro` model for planning or final synthesis.
-- **Conditional short-circuiting:** Structured JSON `schema` outputs let Python skip expensive steps altogether. In `pr_audit.py`, if every `flash` reviewer returns `"clean"`, the script emits `SHIP` and never calls `pro`.
-- **Fresh, small context windows:** Each parallel agent gets only one file or one review angle instead of re-sending a growing 100k-token conversation history on every turn.
-- **Repeatable gates instead of prompt drift:** Real Python `if` and `for` loops enforce hard stop conditions (all reviewers approved, max 2 fix rounds) rather than hoping an agent still follows your rules 20 turns later.
+- **Repeatable:** Save the Python script once and every run executes the exact same steps, models, and checks instead of relying on how an agent interprets a prompt that day.
+- **More reliable:** Python controls the list, loop, and JSON checks, so the agent cannot skip item 14 out of 20, drift off your rules, or forget to stop after 2 retries.
+- **Saves money and quota:** On a 20-file audit or 20-issue GitHub triage, normal chat burns 20+ expensive main-model turns on a snowballing context window, and chat subagents still wake your main model repeatedly to read 20 prose essays. A Dynamic Workflow spends **0 tokens** on Python discovery, filtering, and sorting, runs cheap `flash` workers on tiny 1-item contexts, and makes **0 or 1** `pro` call only if something is flagged.
+
+### Best practical use cases
+
+- **Issue triage:** `gh issue list` -> parallel `flash` codebase check per issue -> sorted into obsolete, quick wins, and large work.
+- **Pre-PR diff audit:** `git diff` -> parallel `flash` review per file -> conditional `pro` verdict only when flagged.
+- **Open PR sweep:** `gh pr list` -> parallel `flash` diff review -> ranked merge readiness.
+- **Build-review-fix loop:** Persistent `builder` + fresh parallel `flash` reviewers gated by `approved: true` and a hard retry cap.
+- **Docs or dependency audit:** Glob docs or outdated packages -> parallel `flash` check against live code -> failures only.
+
+**When not to use it:** Skip `/run-workflow` for normal 1-to-3 file edits (use chat), open-ended multi-agent discussion (use `/swarm`), tasks plain Python can solve without an LLM, or headless CI/cron jobs outside Antigravity (use `agy -p` or the Python SDK).
 
 ```mermaid
 flowchart LR

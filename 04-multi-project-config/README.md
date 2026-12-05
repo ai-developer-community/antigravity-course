@@ -1,22 +1,45 @@
-# 04: Multi-Project Setup & Rules
+# 04: Multi-Project Setup, Rules & Multi-Agent Modes
 
-Do **not** dump N unrelated repos into one mega Multi-Folder Project (it causes `AGENTS.md` rule bleed into the 20K-token budget, worktrees across every repo at once, and wider permission blast radius). Reserve Multi-Folder Projects for 2 to 3 tightly coupled repos (e.g. frontend + backend).
+## What it is
 
-## Clean cross-repo pattern
+How to structure Antigravity across multiple repositories without bloating your context budget, how rules differ from skills and workflows, and how to pick between `/swarm`, `/boost`, and `/teamwork`.
 
-1. Keep **one Antigravity Project per repo**.
-2. Share reusable skills from one central repo by copying [`skills.json`](skills.json) to `~/.gemini/config/skills.json` and updating the path.
-3. Dispatch sidebar worker threads across other projects from one master thread using the built-in `conversations` skill (`ConversationService` API):
+## Obvious comparisons where it is not obvious
+
+- **Rules vs Skills vs Workflows:**
+  - **Rules (`AGENTS.md`, `.agents/rules/*.md`):** Always-on guardrails and coding standards automatically loaded into context.
+  - **Skills (`SKILL.md`):** On-demand playbooks loaded only when a task matches them.
+  - **Workflows (`/run-workflow`):** Repeatable Python scripts that run loops, parallel `flash` workers, and JSON checks deterministically.
+- **Multi-Folder Project vs One Project Per Repo:**
+  - Putting N unrelated repos into one mega Multi-Folder Project bleeds every repo's `AGENTS.md` into one 20K-token budget, creates worktrees across every repo at once, and widens blast radius.
+  - Keep **one Antigravity Project per repo**, share skills via [`skills.json`](skills.json), and dispatch sidebar threads across other repos using the `conversations` skill.
+- **`/swarm` vs `/boost` vs `/teamwork` vs Subagents:**
+  - **Subagent:** One quick delegated task.
+  - **`/swarm` (Free):** Broad work split across named parallel peers plus a `@verifier` talking on a shared board.
+  - **`/boost` (Paid):** One genuinely hard problem (race condition, tricky algorithm) attacked by iterative adversarial rounds.
+  - **`/teamwork` (Paid):** Multi-hour or multi-day campaigns with milestone specs and independent `Critic` / `Auditor` gates.
+
+## Clear use cases and examples
+
+- **Cross-repo audit without a mega-workspace:** Keep one project per repo and dispatch a sidebar worker thread into another repo:
 
 ```text
 Open a new thread in the sidebar in my <other-project> to audit open TODOs and summarize them, using flash.
 ```
 
-## Cross-model `/swarm` verification (`/swarm` is Free; Claude Opus 5.5 requires paid Pro/Ultra)
+- **Cross-model verification (`/swarm` is Free; Claude Opus 5.5 requires paid Pro/Ultra):**
 
 ```text
 /swarm Add tests for module A and module B. Run @verifier on Claude Opus 5.5 to audit both diffs and run the test suite.
 ```
+
+- **Shared company skills across all repos:** Copy [`skills.json`](skills.json) to `~/.gemini/config/skills.json` and point it at one central skills repo.
+
+## When to use vs when not to
+
+- **Use a Multi-Folder Project when:** 2 to 3 tightly coupled repos must be edited together (for example, a frontend and backend API).
+- **Do not use a Multi-Folder Project when:** Repos are unrelated; use one project per repo plus sidebar threads.
+- **Use `/swarm` when:** Parallel workers need to coordinate on a live board. Use `/run-workflow` instead when you want a saved, deterministic Python pipeline.
 
 ## 3 silent `AGENTS.md` and rules traps
 
