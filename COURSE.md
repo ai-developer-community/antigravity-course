@@ -8,6 +8,22 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 
 ---
 
+## YouTube Introduction (Read-Aloud, ~30s / 121 words)
+
+> **First shot:** Full-screen `course-guide.html` 5-Step Course Roadmap, then cut to the Antigravity App.
+>
+> This video is a full course on Google Antigravity. By the end, you'll be able to set it up properly, build and test real features with it, and decide whether it belongs in your workflow.
+>
+> If you use Claude Code or Codex, Antigravity is Google's coding agent for desktop and CLI, with Gemini 4 Neon and Claude models in one plan.
+>
+> We'll cover everything you need to know in five steps: from installation and voice planning, to building and browser testing, to scaling up with swarms, Python workflows, and background automations.
+>
+> I'll demo everything on my own repos and finish with an honest comparison against Claude Code.
+>
+> All of the resources are free in the description below. So, let's get into it.
+
+---
+
 ## Course Roadmap (5 Progressive Steps)
 
 | Step 1: Setup | Step 2: Plan & Control | Step 3: Build & Verify | Step 4: Scale (Multi-Agent) | Step 5: Automate & Verdict |

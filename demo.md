@@ -27,6 +27,20 @@ uv run uvicorn server:app --port 8765
 
 ---
 
+## Intro (Read-Aloud, ~30s / 121 words, show `course-guide.html` 5-Step Roadmap)
+
+> This video is a full course on Google Antigravity. By the end, you'll be able to set it up properly, build and test real features with it, and decide whether it belongs in your workflow.
+>
+> If you use Claude Code or Codex, Antigravity is Google's coding agent for desktop and CLI, with Gemini 4 Neon and Claude models in one plan.
+>
+> We'll cover everything you need to know in five steps: from installation and voice planning, to building and browser testing, to scaling up with swarms, Python workflows, and background automations.
+>
+> I'll demo everything on my own repos and finish with an honest comparison against Claude Code.
+>
+> All of the resources are free in the description below. So, let's get into it.
+
+---
+
 ## Step 1: Setup (Install, Model Picker, Group by Status, Plugins, Migrate & Permissions)
 
 1. Show `course-guide.html` 5-Step Course Roadmap on screen (30s intro hook).
