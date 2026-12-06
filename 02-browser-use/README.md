@@ -8,23 +8,23 @@ Antigravity can drive a real browser visually and via the DOM in two ways: the b
 
 - **Versus an official API:** Always use an API when one exists (for example, updating YouTube video descriptions via the YouTube Data API). Browser automation is for the last mile that has no API, or for testing live visual UIs.
 - **Versus writing a Playwright script:** You do not write or maintain brittle CSS selectors. A dedicated Gemini Flash browser agent adapts to minor UI changes on the fly.
-- **Built-in `/browser` vs Live Chrome MCP:**
-  - **Built-in `/browser`** is fastest and zero setup, runs parallel tabs without stealing window focus, and keeps a persistent login profile inside Antigravity. It cannot see your existing Chrome tabs or run Lighthouse and heap profiles.
-  - **Live Chrome (`chrome-devtools` MCP)** attaches to your already logged-in Chrome tabs and unlocks Lighthouse, network traces, heap snapshots, and `evaluate_script`. It takes 30 seconds to wire up and must be invoked via a Flash subagent **without** `/browser`.
+- **Built-in `/browser` vs Live Chrome MCP (App vs CLI):**
+  - **Antigravity App personal accounts (`v2.30+`):** `/browser` (and plain-language browser prompts) drives Antigravity's built-in side-panel browser: zero setup, fastest, parallel tabs, persistent login profile, and inspects console errors and sanitized network logs. It cannot see your existing Chrome tabs or run Lighthouse/heap snapshots/`evaluate_script`. To use live Chrome here, add `mcp_config.chrome.json` and ask a Flash subagent **without** `/browser`.
+  - **Antigravity CLI (`agy`) & App enterprise accounts:** `/browser` **automatically** launches Chrome DevTools MCP against local Chrome (`v144+`) once remote debugging is enabled — no manual `mcp_config.json` required.
 
 ## Clear use cases and examples
 
 - **No-API admin tasks:** Posting and pinning CTA comments on YouTube videos (descriptions have an API; pinned comments do not).
-- **Localhost UI verification:** Clicking through signup, checkout, or responsive layout checks on `localhost:3000` after edits.
-- **Live Chrome debugging:** Inspecting console errors, failed network requests, cookies, or Lighthouse LCP metrics on an already authenticated staging tab.
+- **Localhost UI verification:** Clicking through signup, checkout, or responsive layout checks on `localhost:3000` after edits (including console/network error checks right inside built-in `/browser`).
+- **Live Chrome DevTools profiling:** Using existing logged-in Chrome tabs/cookies, Lighthouse LCP audits, heap snapshots, throttling, or `evaluate_script`.
 
 ## When to use vs when not to
 
-- **Use Built-in `/browser` when:** Testing `localhost`, checking visual flows, or running fast parallel web checks with zero setup.
-- **Use Live Chrome MCP when:** You need existing Chrome cookies and extensions, or real Chrome DevTools profiling (Lighthouse, memory leaks, network inspection).
+- **Use Built-in `/browser` (App personal) when:** Testing `localhost`, checking visual flows and console/network errors, or running fast parallel web checks with zero setup.
+- **Use Live Chrome MCP when:** You need existing Chrome cookies and extensions, Lighthouse audits, heap snapshots, throttling, or `evaluate_script` (automatic via `/browser` in CLI).
 - **Do not use either when:** A REST/GraphQL API or CLI exists, or you only need to fetch static docs (`search_web` or `curl` is faster and cheaper).
 
-## Wire live Chrome in 30 seconds
+## Wire live Chrome in App personal accounts (30 seconds)
 
 1. Open `chrome://inspect/#remote-debugging` in Chrome (`v144+`) and check **Allow remote debugging for this browser instance**.
 2. Merge [`mcp_config.chrome.json`](mcp_config.chrome.json) into `~/.gemini/config/mcp_config.json`.

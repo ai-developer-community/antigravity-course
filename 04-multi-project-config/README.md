@@ -7,7 +7,7 @@ How to structure Antigravity across multiple repositories without bloating your 
 ## Obvious comparisons where it is not obvious
 
 - **Rules vs Skills vs Workflows:**
-  - **Rules (`AGENTS.md`, `.agents/rules/*.md`):** Always-on guardrails and coding standards automatically loaded into context.
+  - **Rules (`AGENTS.md`, `.agents/rules/*.md`):** Persistent guardrails (`AGENTS.md` is always-on; `.agents/rules/*.md` activates via `always_on`, `model_decision`, `glob`, or `manual`).
   - **Skills (`SKILL.md`):** On-demand playbooks loaded only when a task matches them.
   - **Workflows (`/run-workflow`):** Repeatable Python scripts that run loops, parallel `flash` workers, and JSON checks deterministically.
 - **Multi-Folder Project vs One Project Per Repo:**
@@ -20,6 +20,12 @@ How to structure Antigravity across multiple repositories without bloating your 
   - **`/teamwork` (Paid):** Multi-hour or multi-day campaigns with milestone specs and independent `Critic` / `Auditor` gates.
 
 ## Clear use cases and examples
+
+- **Adversarial plan review before coding (Free, read-only — highest ROI `/swarm` use case):** Spawn `@architect`, `@runtime`, and `@security` to audit a design plan against the real codebase and challenge each other on the board before writing any code:
+
+```text
+/swarm Review this plan and find anything that does not make sense. Spawn @architect, @runtime, and @security to verify every claim against the live codebase, cross-check findings on the board, and return ranked blockers before we implement.
+```
 
 - **Cross-repo audit without a mega-workspace:** Keep one project per repo and dispatch a sidebar worker thread into another repo:
 
@@ -43,6 +49,6 @@ Open a new thread in the sidebar in my <other-project> to audit open TODOs and s
 
 ## 3 silent `AGENTS.md` and rules traps
 
-1. `.agents/rules/*.md` must start with YAML frontmatter (`trigger: always_on | model_decision | glob | manual`). Missing or camelCase triggers (`alwaysOn`) are silently dropped (`AGENTS.md` uses no frontmatter).
-2. Scanning is one level deep: nested folders under `.agents/rules/` are skipped unless listed in `.agents/rules.json`, and subfolders below workspace root are not auto-loaded (unlike Claude Code's nested `CLAUDE.md`).
-3. Rules cap at 24 KB per file and 20,000 tokens total, auto-demoting oversized files to pointers.
+1. `.agents/rules/*.md` must start with YAML frontmatter (`trigger: always_on | model_decision | glob | manual`). Missing or camelCase triggers (`alwaysOn`) are silently dropped (`AGENTS.md` uses no frontmatter; `manual` is App-only).
+2. Scanning is one level deep: nested folders under `.agents/rules/` are skipped unless listed in `.agents/rules.json`, and rules walk up from workspace folder (App) or CWD (CLI) to repo root, never down into subdirectories.
+3. Single rule files over 24 KB (24,000 bytes, after `@[label](path)` includes) **truncate** on line boundaries; exceeding the 20,000-token total rules budget auto-demotes the largest rules to path pointers.

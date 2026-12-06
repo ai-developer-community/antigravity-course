@@ -32,7 +32,7 @@ In short, three wins: **repeatable**, **more reliable**, and **saves money and q
 ## Included scripts
 
 - [`issue_triage.py`](issue_triage.py): Fetches open GitHub issues via `gh`, fans out one read-only `flash` worker per issue against the local codebase, and sorts findings into ready-to-close, small, medium, and large effort buckets.
-- [`pr_audit.py`](pr_audit.py): Uses Python to discover and filter changed files against `base` (`main` for working-tree edits, `main...HEAD` for committed PR branches), fans out one `flash` reviewer per file, and runs a conditional `pro` synthesis verdict only when issues are flagged.
+- [`pr_audit.py`](pr_audit.py): Uses Python to discover changed files and inline per-file diffs against `base` (`main` for working-tree edits, `main...HEAD` for committed PR branches), fans out one `flash` reviewer per file, and runs a conditional synthesis verdict when issues are flagged (`verdict_model` defaults to `"inherit"` so it runs on Free plans; pass `verdict_model="pro"` on paid plans).
 - [`build_loop.py`](build_loop.py): Plan (read-only, inherits active model) -> Implement (persistent Builder) -> 3 parallel fresh `flash` reviewers (Correctness, Security, Simplicity) -> up to 2 fix rounds with final verification.
 
 ## Run from Antigravity App or CLI

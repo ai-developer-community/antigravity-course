@@ -1,6 +1,6 @@
-# Live Demo Runbook (On-Screen Prompts & Commands)
+# Live Demo Runbook (5-Step Filming Order)
 
-Copy-pasteable prompts and terminal commands in filming order for **The best Google Antigravity course in the world (100% FREE)** (35-50 min flagship course).
+Copy-pasteable prompts and terminal commands in logical beginner-to-pro filming order for **The best Google Antigravity course in the world (100% FREE)** (Desktop App + CLI, 35-50 min).
 
 ## Pre-flight (before hitting record)
 
@@ -8,14 +8,16 @@ Copy-pasteable prompts and terminal commands in filming order for **The best Goo
 git status
 agy --version
 agy models
-export GEMINI_API_KEY="your_api_key_here"   # Only needed for Module 15 (Python SDK)
+export GEMINI_API_KEY="your_api_key_here"   # Only needed for Step 5 Python SDK demo
 ```
 
-- Open `course-guide.html` in a second monitor or browser tab for diagrams and quick reference.
-- Set global permission preset to **`Auto`** (`Settings -> General -> Global Permissions`).
+- Open `course-guide.html` in a browser tab so you can show the **5-Step Course Roadmap** on camera during the intro and pull SVG diagrams as B-roll.
+- Set global permission preset to **`Auto`** (`Settings -> General -> Global Permissions`, or `Permissions -> This Computer` when Remote Agents are enabled; personal accounts only).
+- Enable **Keep computer awake** and **Run in background** under `Settings -> App`.
+- Switch sidebar **View Options** to **Group by Status**.
 - Add `localhost` under `Settings -> Browser -> Browser Actuation Rules`.
 - Sign into YouTube once inside Antigravity's built-in browser side panel if filming the YouTube `/browser` demo.
-- Start Thumbnail Studio locally in a separate terminal (and create a clean `demo-filming` branch so you can reset between takes):
+- Start Thumbnail Studio locally in a separate terminal (on a clean `demo-filming` branch so you can reset between takes):
 
 ```bash
 cd ~/Code/github/owainlewis/thumbnail-studio
@@ -25,26 +27,38 @@ uv run uvicorn server:app --port 8765
 
 ---
 
-## Module 3: Migrate from Claude Code
+## Step 1: Setup (Install, Model Picker, Group by Status, Plugins, Migrate & Permissions)
 
-**Antigravity chat:**
+1. Show `course-guide.html` 5-Step Course Roadmap on screen (30s intro hook).
+2. Show the model picker (`Gemini 4 Neon` on Medium/High + Claude Sonnet/Opus 5.5 included in same plan).
+3. Toggle sidebar **View Options -> Group by Status** and open **Customizations** to show connected Google Workspace, Linear, and Figma plugins.
+4. Run Claude Code migration in Antigravity chat:
+
 ```text
 /migrate-agent-settings
 ```
 
-**Terminal (for `~/.claude/plugins/`):**
+**Terminal (for enabled user-scope `~/.claude/plugins/`):**
 ```bash
 agy plugin import claude
 ```
 
 ---
 
-## Module 8: Built-In Slash Commands, Planning, `/btw` & `/generative_ui`
+## Step 2: Plan & Control (Voice Dictation vs Live Voice, `/plan /grill-me`, `@` Mentions, Worktrees & Mid-Run Queue)
 
-**Stack `/plan /grill-me` on Thumbnail Studio (Antigravity chat in `thumbnail-studio`):**
+**Voice demo:** Contrast clicking the mic (`Ctrl + M` Voice Dictation into prompt box) vs clicking **Start Voice mode** (Gemini Live two-way call).
+
+**Stack `/plan /grill-me` on Thumbnail Studio (Antigravity chat in `thumbnail-studio`, click `New Worktree` first):**
 ```text
 /plan /grill-me Add a Light vs Dark YouTube feed preview toggle and a Duplicate Concept button to Thumbnail Studio
 ```
+
+**Show `@` mention + mid-run queue (`Alt + M`):** Type `@server.py` to attach context cleanly, and send a follow-up note mid-turn to demonstrate queueing vs send-immediately (`Alt + M`).
+
+---
+
+## Step 3: Build & Verify (Orchestrator, `/btw`, `/browser` + Video Watching, Review Pane)
 
 **Read-capable side question mid-task (Antigravity chat):**
 ```text
@@ -55,15 +69,6 @@ agy plugin import claude
 ```text
 /generative_ui Build an interactive comparison diagram showing when to choose Orchestrator, /boost, /swarm, /teamwork, and /run-workflow in Google Antigravity
 ```
-
-**Context checkpoint (Antigravity chat):**
-```text
-/compact Keep our architecture decisions and list the remaining implementation steps
-```
-
----
-
-## Module 9: Browser Use (Built-In vs Live Chrome)
 
 **Built-in `/browser` on local Thumbnail Studio (`http://localhost:8765`, fastest, zero setup):**
 ```text
@@ -77,62 +82,38 @@ agy plugin import claude
 Build real AI software and systems with coding agents: https://aiengineer.co
 ```
 
-**Live Chrome via `chrome-devtools` MCP (uses your existing Chrome cookies/tabs; do not prefix with `/browser`):**
+**Built-in `/browser` multimodal video watching (Gemini native video understanding):**
+```text
+/browser Open <URL-to-demo-video-or-tweet>, watch the video, and break down its visual pacing, transitions, and typography style so we can apply those lessons here.
+```
+
+**Live Chrome via `chrome-devtools` MCP (in App personal accounts skip `/browser` and delegate to a Flash subagent; in CLI `/browser` attaches automatically):**
 ```text
 Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my currently open localhost tab, check the console for errors, and summarize any failed network requests.
 ```
 
----
-
-## Module 11: Dynamic Workflows (`/run-workflow`)
-
-**1. Visual showstopper: Thumbnail Studio A/B copy sweep (0 tokens for rendering, parallel Flash visual critics):**
+**Context checkpoint before scaling up:**
 ```text
-/run-workflow Run workflows/ab_copy_sweep.py with concept_id="ag-split-screen"
-```
-
-**2. Visual showstopper: Generate 3 divergent thumbnail concepts in parallel + automated QC + visual critic loop:**
-```text
-/run-workflow Run workflows/generate_concepts.py with topic="Google Antigravity Full Course"
-```
-
-**3. Real backend proof: Triage 10 open GitHub issues in `owainlewis/machinist` in parallel on Flash:**
-```text
-/run-workflow Run 03-dynamic-workflows/issue_triage.py with repo="owainlewis/machinist" repo_dir="/Users/owainlewis/Code/github/owainlewis/machinist" limit=10
-```
-
-**4. Repeatable pre-PR diff audit (deterministic Python git discovery -> Flash per file -> conditional Pro verdict):**
-```text
-/run-workflow Run 03-dynamic-workflows/pr_audit.py with base="HEAD~1"
-```
-
-**5. Plan -> Implement -> 3-way Parallel Flash Review -> Fix loop (run on `thumbnail-studio` `demo-filming` branch):**
-```text
-/run-workflow Run /Users/owainlewis/Code/github/ai-developer-community/antigravity-course/03-dynamic-workflows/build_loop.py with task="Add a DELETE /api/thumbnails/{id} endpoint that removes non-saved concepts with pytest coverage"
+/compact Keep our architecture decisions and list the remaining implementation steps
 ```
 
 ---
 
-## Module 12: Multi-Agent Architecture (`/swarm`, `/boost`, `/teamwork`, Cross-Project)
+## Step 4: Scale with Multi-Agent (`/swarm`, `/boost`, `/teamwork`, Cross-Project & `/run-workflow`)
 
-**`/swarm` 1: Cross-model build + verification on `thumbnail-studio` (`@verifier` pinned to Claude Opus 5.5):**
+**`/swarm` 1: Adversarial plan review before coding (Free, 100% read-only — highest-ROI Swarm demo):**
+```text
+/swarm Review this plan and find anything that does not make sense. Spawn @architect (simplicity & UX), @runtime (edge cases & real code checks), and @security (trust boundaries & storage) to audit every claim against the live codebase, cross-check findings on the board, and return ranked blockers before we implement.
+```
+
+**Mid-swarm check-in without interrupting:**
+```text
+/btw How far along is the swarm and what blockers have they found so far?
+```
+
+**`/swarm` 2: Cross-model build + verification on `thumbnail-studio` (`@verifier` pinned to Claude Opus 5.5):**
 ```text
 /swarm Add two features to Thumbnail Studio on this branch: @backend-worker adds POST /api/thumbnails/{id}/duplicate with pytest tests, and @ui-worker adds a Light/Dark YouTube feed background toggle in static/index.html. Give each worker an isolated working copy, then run @verifier on Claude Opus 5.5 to audit both diffs and run pytest.
-```
-
-**`/swarm` 2: Read-only parallel audit of `antigravity-course` (Free on all plans):**
-```text
-/swarm Audit this repository before I film the course. Spawn 3 read-only workers: @docs-checker to verify every file path and command in COURSE.md and README.md, @code-checker to review 03-dynamic-workflows/ and 05-python-sdk/ for bugs, and @clarity-editor to flag anything confusing for a Claude Code developer. Cross-check findings on the board and return one ranked fix list.
-```
-
-**`/boost`: Deep reasoning for one hard bug or race condition (Paid plans):**
-```text
-/boost Investigate why concurrent cache writes trigger intermittent race conditions and implement a thread-safe fix with stress tests.
-```
-
-**`/teamwork`: Multi-milestone project or repo-scale migration (Paid plans):**
-```text
-/teamwork Migrate our REST API service from Express to Fastify with full TypeScript types, integration test coverage, and benchmark comparison.
 ```
 
 **Cross-project sidebar worker (`ConversationService`):**
@@ -140,9 +121,34 @@ Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my current
 Open a new thread in the sidebar in my machinist project to audit open TODOs and summarize them, using flash.
 ```
 
+**`/run-workflow` 1 (in `thumbnail-studio`): Zero-token A/B copy sweep + parallel Flash visual critics:**
+```text
+/run-workflow Run workflows/ab_copy_sweep.py with concept_id="ag-split-screen"
+```
+
+**`/run-workflow` 2 (in `thumbnail-studio`): Generate 3 divergent thumbnail concepts in parallel + automated QC + visual critic loop:**
+```text
+/run-workflow Run workflows/generate_concepts.py with topic="Google Antigravity Full Course"
+```
+
+**`/run-workflow` 3 (real backend proof): Triage 10 open GitHub issues in `owainlewis/machinist` in parallel on Flash:**
+```text
+/run-workflow Run 03-dynamic-workflows/issue_triage.py with repo="owainlewis/machinist" repo_dir="$HOME/Code/github/owainlewis/machinist" limit=10
+```
+
+**`/run-workflow` 4: Repeatable pre-PR diff audit (Python diffs -> Flash per file -> conditional synthesis verdict):**
+```text
+/run-workflow Run 03-dynamic-workflows/pr_audit.py with base="HEAD~1"
+```
+
+**`/run-workflow` 5 (in `thumbnail-studio` on `demo-filming` branch): Build-Review-Fix loop:**
+```text
+/run-workflow Run $HOME/Code/github/ai-developer-community/antigravity-course/03-dynamic-workflows/build_loop.py with task="Add a DELETE /api/thumbnails/{id} endpoint that removes non-saved concepts with pytest coverage"
+```
+
 ---
 
-## Module 13: Rules, `/learn`, `/goal` & `/schedule`
+## Step 5: Customize, Automate & Ship (Rules, `/learn`, `/goal`, `/automation`, Phone Remote, `agy` & Python SDK)
 
 **Turn session corrections into permanent rules or skills:**
 ```text
@@ -154,16 +160,12 @@ Open a new thread in the sidebar in my machinist project to audit open TODOs and
 /goal Refactor the config parser, update all unit tests, and do not stop until the full test suite and linter pass with zero warnings
 ```
 
-**Recurring in-thread schedule:**
+**Schedule a standing weekly automation (pick Hydrogen or Neon Medium; starts Paused in Automations tab):**
 ```text
-/schedule "0 9 * * 1-5" Run git fetch, list stale local branches, and summarize open PRs
+/automation Every Monday at 9am, triage new open GitHub issues in my repo and summarize quick wins
 ```
 
----
-
-## Module 14: Phone Remote Control & Headless CLI (`agy`)
-
-**Headless one-shot CLI on your Pro/Ultra quota (also how Thumbnail Studio generates concepts with zero API credits):**
+**Headless one-shot CLI on your existing Antigravity plan (Free with Hydrogen; Neon/Orchestrator on Pro/Ultra):**
 ```bash
 agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestrator (Neon)"
 ```
@@ -173,18 +175,7 @@ agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestra
 agy remote-control start --name "my-mac"
 ```
 
----
-
-## Module 15: Antigravity Python SDK
-
-**One-line run with `uv` (recommended on macOS):**
+**Antigravity Python SDK (one-line run with `uv`, requires `GEMINI_API_KEY`):**
 ```bash
 uv run --with google-antigravity --with pydantic python 05-python-sdk/pr_auditor.py
-```
-
-**Standard `venv` run:**
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install google-antigravity pydantic
-python 05-python-sdk/pr_auditor.py
 ```
