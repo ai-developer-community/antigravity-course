@@ -5,6 +5,7 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 - Build real AI software and systems with coding agents: [aiengineer.co](https://aiengineer.co)
 - Free AI developer community: [skool.com/ai-developer](https://www.skool.com/ai-developer)
 - Interactive browser guide: [course-guide.html](course-guide.html)
+- Copy-paste live demo prompts: [demo.md](demo.md)
 
 ---
 
@@ -189,6 +190,15 @@ Antigravity has **two distinct voice features** — use the right one for your d
   - **Over SSH in CLI:** Run `agy mic-serve` on your local Mac, forward it with `ssh -R 24713:127.0.0.1:4713 <host>`, and start the remote CLI with `ANTIGRAVITY_MIC=127.0.0.1:24713 agy`.
   - **Scope & limits:** Works in local and App SSH windows; unavailable in Remote Control, cloud Remote Agents, subagents/side questions, CLI print mode, and business/enterprise accounts.
 
+**Example voice prompts:**
+```text
+# Voice Dictation (Ctrl + M): drops cleaned-up text into the prompt box
+Inspect server.py and static/index.html and tell me the cleanest way to add a Light and Dark background toggle without external dependencies.
+
+# Live Voice (Start Voice mode): two-way planning conversation
+I want to add a Duplicate button and a Light versus Dark preview toggle. Ask me two quick questions about edge cases before we write a plan.
+```
+
 ---
 
 ## 7. Planning, `@` Mentions & Slash Commands
@@ -285,6 +295,11 @@ sequenceDiagram
 - **`/btw`:** Forks conversation history into a read-only-guided Side Question with workspace read access so quick lookups never pollute your main thread (unlike Claude Code's tool-less ephemeral `/btw`). Great for checking status while a `/swarm` runs. Read-only is prompt-guided rather than a hard sandbox; multi-turn tabs, **Insert into main conversation**, and **Promote to Conversation** are App features (CLI `/btw` is a single-turn card).
 - **`/generative_ui`:** Generates a single-file sandboxed interactive HTML/SVG diagram inline or in the side panel (App only).
 
+```text
+/btw Which style-guide QC checks does render.sh enforce before taking the screenshot?
+/generative_ui Build an interactive comparison diagram showing when to choose Orchestrator, /boost, /swarm, /teamwork, and /run-workflow
+```
+
 ---
 
 ## 10. Browser Use: Built-In vs Live Chrome
@@ -317,6 +332,30 @@ sequenceDiagram
     }
   }
 }
+```
+
+### Copy-paste Browser Use prompts
+
+```text
+# 1. Local app QA stress test + intentional failure + self-recovery (localhost)
+/browser Open http://localhost:8765 and run a full visual QA pass:
+1. On the first card, clear the Text input, type "Mixed Case Test", and click Re-render to verify the style-guide QC gate rejects mixed case and displays a red QC FAIL error box.
+2. Read the error message, fix the Text input to "FULL COURSE", click Re-render, and wait for the green QC PASS badge and updated preview image.
+3. On the second card, change Text to "WORTH IT?" and click Re-render. On the third card, change Text to "ZERO HYPE" and click Re-render.
+4. Click "320px Feed Card" in the header so all 3 cards shrink to YouTube feed size, visually compare readability across all 3, and pick the clearest one.
+5. Switch back to "16:9 Full", click Save on your winning card, click the "Saved" filter button to verify only the saved card appears, and take a final screenshot.
+
+# 2. Multi-viewport responsive + interactive tab audit
+/browser Open http://localhost:8766/course-guide.html at desktop width (1440x900). Click through the 5-Step Course Roadmap links and every interactive diagram tab to verify each SVG renders cleanly. Then resize to mobile width (390x844), check for horizontal overflow or clipped labels, and report a short pass/fail audit with screenshots.
+
+# 3. No-API authenticated workflow (YouTube pinned comments)
+/browser Open my YouTube channel videos page. For the 3 most recent videos, check if there is already a pinned comment. Skip any video that already has one. Otherwise, post this comment, pin it, and verify the Pinned badge before moving to the next video: <your CTA link>
+
+# 4. Multimodal native video watching (Gemini watches the video directly)
+/browser Open https://www.youtube.com/watch?v=7I8B7CQky0Y, watch the first 2 minutes of the video, and break down its visual structure, pacing, on-screen graphics, and intro hook with timestamps.
+
+# 5. Live Chrome DevTools MCP (App personal accounts: skip /browser and use a Flash subagent)
+Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my currently open localhost tab, check the console for errors, and summarize any failed network requests.
 ```
 
 ---
@@ -485,6 +524,12 @@ Run the three ready-to-use workflows in this repo:
 - **`/learn`:** Reviews your corrections in the session and drafts `learning_proposal.md` before updating `AGENTS.md` or creating a skill.
 - **JSON Lifecycle Hooks (`.agents/hooks.json` or `~/.gemini/config/hooks.json`):** Run shell scripts on `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, and `Stop` (e.g. auto-format after `edit_file`). **Three breaking differences from Claude Code hooks:** they live in `.agents/hooks.json` (not `settings.json`), match **snake_case** tool names (`run_command`, `edit_file`, not `Bash`/`Edit`), and `PreToolUse` controls allow/deny via **exit code `0` + JSON on stdout** (`{"decision":"allow"}` or `{"decision":"deny","reason":"..."}`); non-zero exit codes (like Claude Code's exit code 2) fail open in user/workspace hooks (`{}` is `PostToolUse`).
 - **`/goal`:** Activates a goal stop hook that intercepts premature stops and prompts the agent to audit deliverables against real build/test output before completing.
+
+```text
+/learn Review the corrections I gave you in this session and draft a learning proposal for AGENTS.md
+/goal Add a POST /api/thumbnails/{id}/duplicate endpoint with pytest coverage, verify it in /browser at http://localhost:8765, and do not stop until pytest passes with zero warnings.
+/automation Every Monday at 9am, triage new open GitHub issues in my repo and summarize quick wins
+```
 
 ---
 

@@ -46,7 +46,13 @@ uv run uvicorn server:app --port 8765
 1. Show `course-guide.html` 5-Step Course Roadmap on screen (30s intro hook).
 2. Show the model picker (`Gemini 4 Neon` on Medium/High + Claude Sonnet/Opus 5.5 included in same plan).
 3. Toggle sidebar **View Options -> Group by Status** and open **Customizations** to show connected Google Workspace, Linear, and Figma plugins.
-4. Run Claude Code migration in Antigravity chat:
+4. Optional quick sanity-check prompt in a fresh thread to verify your setup on camera:
+
+```text
+List the connected plugins, active rules, and skills loaded in this workspace in a short flat list.
+```
+
+5. Run Claude Code migration in Antigravity chat:
 
 ```text
 /migrate-agent-settings
@@ -61,14 +67,30 @@ agy plugin import claude
 
 ## Step 2: Plan & Control (Voice Dictation vs Live Voice, `/plan /grill-me`, `@` Mentions, Worktrees & Mid-Run Queue)
 
-**Voice demo:** Contrast clicking the mic (`Ctrl + M` Voice Dictation into prompt box) vs clicking **Start Voice mode** (Gemini Live two-way call).
+**Voice Dictation (`Ctrl + M`) spoken prompt (drops clean text straight into the input box):**
+```text
+Inspect server.py and static/index.html in Thumbnail Studio and tell me the cleanest way to add a Light and Dark YouTube feed background toggle without adding any external dependencies.
+```
+
+**Live Voice (`Start Voice mode`) spoken prompt (two-way Gemini Live conversation while planning):**
+```text
+I want to add a Duplicate Concept button and a Light versus Dark YouTube preview toggle to Thumbnail Studio. Ask me two quick questions about the edge cases before we write a plan.
+```
 
 **Stack `/plan /grill-me` on Thumbnail Studio (Antigravity chat in `thumbnail-studio`, click `New Worktree` first):**
 ```text
 /plan /grill-me Add a Light vs Dark YouTube feed preview toggle and a Duplicate Concept button to Thumbnail Studio
 ```
 
-**Show `@` mention + mid-run queue (`Alt + M`):** Type `@server.py` to attach context cleanly, and send a follow-up note mid-turn to demonstrate queueing vs send-immediately (`Alt + M`).
+**Show `@` mention + mid-run queue vs `Alt + M` send-immediately:**
+1. First prompt (uses `@` mention so the agent reads the exact files immediately):
+```text
+Read @server.py and @static/index.html and propose a short checklist for adding keyboard shortcuts (R to re-render, S to save) to the active thumbnail card.
+```
+2. While the agent is mid-turn, type this follow-up and hit **Enter** (queued) or **`Alt + M`** (inject immediately):
+```text
+Make sure keyboard shortcuts stay disabled whenever the user is typing inside any input box.
+```
 
 ---
 
@@ -84,26 +106,43 @@ agy plugin import claude
 /generative_ui Build an interactive comparison diagram showing when to choose Orchestrator, /boost, /swarm, /teamwork, and /run-workflow in Google Antigravity
 ```
 
-**Built-in `/browser` on local Thumbnail Studio (`http://localhost:8765`, fastest, zero setup):**
+### Browser Use Showstoppers (Lots of visible on-screen action)
+
+**1. Best local showstopper: Full QA stress test + intentional QC failure + self-recovery on Thumbnail Studio (`http://localhost:8765`, zero login, 15+ visible actions):**
 ```text
-/browser Open http://localhost:8765. On the first thumbnail card, change the Text input to "FULL COURSE", click Re-render, wait for QC PASS and the updated preview, switch to the 320px Feed Card view to confirm 1-second readability, then click Save and verify the Saved filter shows the card.
+/browser Open http://localhost:8765 and run a full visual QA pass:
+1. On the first card, clear the Text input, type "Mixed Case Test", and click Re-render to verify the style-guide QC gate rejects mixed case and displays a red QC FAIL error box.
+2. Read the error message, fix the Text input to "FULL COURSE", click Re-render, and wait for the green QC PASS badge and updated preview image.
+3. On the second card, change Text to "WORTH IT?" and click Re-render. On the third card, change Text to "ZERO HYPE" and click Re-render.
+4. Click "320px Feed Card" in the header so all 3 cards shrink to YouTube feed size, visually compare readability across all 3, and pick the clearest one.
+5. Switch back to "16:9 Full", click Save on your winning card, click the "Saved" filter button in the header to verify only the saved card appears, and take a final screenshot.
 ```
 
-**Built-in `/browser` no-API YouTube demo (sign into YouTube once inside Antigravity's side panel first):**
+**2. Best responsive + interactive UI audit: Multi-viewport & tab sweep on `course-guide.html` (`http://localhost:8766/course-guide.html`):**
+```text
+/browser Open http://localhost:8766/course-guide.html at desktop width (1440x900). Click through the 5-Step Course Roadmap links in the hero, scroll through the page and click every interactive diagram tab (Dynamic Workflows, Model Routing, Swarms, Browser Use, Customizations, Python SDK) to verify each SVG renders cleanly. Then resize to mobile width (390x844), check for horizontal overflow, clipped text, or overlapping labels, and report a short pass/fail audit with screenshots.
+```
+
+**3. Best live-web "no API" automation: YouTube Studio / Channel pinned-comment batch (sign into YouTube once inside Antigravity's side panel first):**
 ```text
 /browser Open my YouTube channel videos page. For the 3 most recent videos, check if there is already a pinned comment. Skip any video that already has one. Otherwise, post this exact comment, pin it, and verify the Pinned badge before moving to the next video:
 
 Build real AI software and systems with coding agents: https://aiengineer.co
 ```
 
-**Built-in `/browser` multimodal video watching (Gemini native video understanding):**
+**4. Best multimodal demo (unique to Gemini: native video watching in `/browser`):**
 ```text
-/browser Open <URL-to-demo-video-or-tweet>, watch the video, and break down its visual pacing, transitions, and typography style so we can apply those lessons here.
+/browser Open https://www.youtube.com/watch?v=7I8B7CQky0Y, watch the first 2 minutes of the video, and break down the visual structure, pacing, on-screen graphics, and intro hook with timestamps so we can compare it against our course structure.
 ```
 
-**Live Chrome via `chrome-devtools` MCP (in App personal accounts skip `/browser` and delegate to a Flash subagent; in CLI `/browser` attaches automatically):**
+**5. Live Chrome via `chrome-devtools` MCP (in App personal accounts skip `/browser` and delegate to a Flash subagent; in CLI `/browser` attaches automatically):**
 ```text
 Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my currently open localhost tab, check the console for errors, and summarize any failed network requests.
+```
+
+**Review Pane demo (small clean diff to show inline code review comments in the App):**
+```text
+In Thumbnail Studio, add a simple GET /api/health endpoint in server.py that returns the gallery count and saved count, plus one pytest test in tests/test_server.py. Run uv run pytest -v when done.
 ```
 
 **Context checkpoint before scaling up:**
@@ -115,7 +154,7 @@ Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my current
 
 ## Step 4: Scale with Multi-Agent (`/swarm`, `/boost`, `/teamwork`, Cross-Project & `/run-workflow`)
 
-**`/swarm` 1: Adversarial plan review before coding (Free, 100% read-only — highest-ROI Swarm demo):**
+**`/swarm` 1: Adversarial plan review before coding (Free, 100% read-only, highest-ROI Swarm demo):**
 ```text
 /swarm Review this plan and find anything that does not make sense. Spawn @architect (simplicity & UX), @runtime (edge cases & real code checks), and @security (trust boundaries & storage) to audit every claim against the live codebase, cross-check findings on the board, and return ranked blockers before we implement.
 ```
@@ -128,6 +167,11 @@ Spawn a Flash subagent using the chrome-devtools MCP tools to inspect my current
 **`/swarm` 2: Cross-model build + verification on `thumbnail-studio` (`@verifier` pinned to Claude Opus 5.5):**
 ```text
 /swarm Add two features to Thumbnail Studio on this branch: @backend-worker adds POST /api/thumbnails/{id}/duplicate with pytest tests, and @ui-worker adds a Light/Dark YouTube feed background toggle in static/index.html. Give each worker an isolated working copy, then run @verifier on Claude Opus 5.5 to audit both diffs and run pytest.
+```
+
+**Optional `/boost` prompt (deep single-task planning + multiple review perspectives):**
+```text
+/boost Audit server.py in Thumbnail Studio for security issues, path traversal edge cases, and concurrency bugs when two browser tabs re-render the same concept at once.
 ```
 
 **Cross-project sidebar worker (`ConversationService`):**
@@ -169,9 +213,9 @@ Open a new thread in the sidebar in my machinist project to audit open TODOs and
 /learn Review the corrections I gave you in this session and draft a learning proposal for AGENTS.md
 ```
 
-**Enforce verified completion before stopping:**
+**Enforce verified completion before stopping (in `thumbnail-studio`):**
 ```text
-/goal Refactor the config parser, update all unit tests, and do not stop until the full test suite and linter pass with zero warnings
+/goal Add a POST /api/thumbnails/{id}/duplicate endpoint in server.py with a Duplicate button in static/index.html, add pytest coverage in tests/test_server.py, verify it in /browser at http://localhost:8765, and do not stop until uv run pytest -v passes with zero warnings.
 ```
 
 **Schedule a standing weekly automation (pick Hydrogen or Neon Medium; starts Paused in Automations tab):**
