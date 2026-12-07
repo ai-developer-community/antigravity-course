@@ -21,7 +21,7 @@ How to structure Antigravity across multiple repositories without bloating your 
 
 ## Clear use cases and examples
 
-- **Adversarial plan review before coding (Free, read-only — highest ROI `/swarm` use case):** Spawn `@architect`, `@runtime`, and `@security` to audit a design plan against the real codebase and challenge each other on the board before writing any code:
+- **Adversarial plan review before coding (Free, read-only; highest ROI `/swarm` use case):** Spawn `@architect`, `@runtime`, and `@security` to audit a design plan against the real codebase and challenge each other on the board before writing any code:
 
 ```text
 /swarm Review this plan and find anything that does not make sense. Spawn @architect, @runtime, and @security to verify every claim against the live codebase, cross-check findings on the board, and return ranked blockers before we implement.

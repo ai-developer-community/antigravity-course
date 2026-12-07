@@ -10,7 +10,7 @@ Antigravity can drive a real browser visually and via the DOM in two ways: the b
 - **Versus writing a Playwright script:** You do not write or maintain brittle CSS selectors. A dedicated Gemini Flash browser agent adapts to minor UI changes on the fly.
 - **Built-in `/browser` vs Live Chrome MCP (App vs CLI):**
   - **Antigravity App personal accounts (`v2.30+`):** `/browser` (and plain-language browser prompts) drives Antigravity's built-in side-panel browser: zero setup, fastest, parallel tabs, persistent login profile, and inspects console errors and sanitized network logs. It cannot see your existing Chrome tabs or run Lighthouse/heap snapshots/`evaluate_script`. To use live Chrome here, add `mcp_config.chrome.json` and ask a Flash subagent **without** `/browser`.
-  - **Antigravity CLI (`agy`) & App enterprise accounts:** `/browser` **automatically** launches Chrome DevTools MCP against local Chrome (`v144+`) once remote debugging is enabled — no manual `mcp_config.json` required.
+  - **Antigravity CLI (`agy`) & App enterprise accounts:** `/browser` **automatically** launches Chrome DevTools MCP against local Chrome (`v144+`) once remote debugging is enabled, with no manual `mcp_config.json` required.
 
 ## Clear use cases and examples
 
@@ -37,8 +37,8 @@ Antigravity can drive a real browser visually and via the DOM in two ways: the b
 ```text
 /browser Open http://localhost:8765 and run a full visual QA pass:
 1. On the first card, clear the Text input, type "Mixed Case Test", and click Re-render to verify the style-guide QC gate rejects mixed case and displays a red QC FAIL error box.
-2. Read the error message, fix the Text input to "FULL COURSE", click Re-render, and wait for the green QC PASS badge and updated preview image.
-3. On the second card, change Text to "WORTH IT?" and click Re-render. On the third card, change Text to "ZERO HYPE" and click Re-render.
+2. Read the error message, fix the Text input to "WORTH IT?", click Re-render, and wait for the green QC PASS badge and updated preview image.
+3. On the second card, change Text to "ZERO HYPE" and click Re-render. On the third card, change Text to "SWITCH?" and click Re-render.
 4. Click "320px Feed Card" in the header so all 3 cards shrink to YouTube feed size, visually compare readability across all 3, and pick the clearest one.
 5. Switch back to "16:9 Full", click Save on your winning card, click the "Saved" filter button to verify only the saved card appears, and take a final screenshot.
 ```

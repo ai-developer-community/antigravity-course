@@ -1,6 +1,6 @@
-# Google Antigravity Course
+# The Best Antigravity Course in the World
 
-Code, workflows, configs, and visual diagrams from **The best Google Antigravity course in the world (100% FREE)**.
+Code, workflows, configs, and visual diagrams from **The Best Antigravity Course in the World** (100% free, Desktop App + CLI).
 
 - Build real AI software and systems with coding agents: [aiengineer.co](https://aiengineer.co)
 - Free AI developer community: [skool.com/ai-developer](https://www.skool.com/ai-developer)

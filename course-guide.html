@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Google Antigravity — Complete Course Guide</title>
+<title>The Best Antigravity Course in the World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -741,8 +741,8 @@
     <div class="container">
       <header class="hero">
         <span class="hero-kicker">100% Free Full Course · Desktop App + CLI</span>
-        <h1>Google Antigravity Full Course</h1>
-        <p class="hero-sub">From day-one setup to multi-agent swarms and repeatable Python workflows in 5 steps.</p>
+        <h1>The Best Antigravity Course in the World</h1>
+        <p class="hero-sub">One continuous project from skill to local app, browser QA, multi-agent swarms, Python workflows, and cloud Remote Agents in 5 steps.</p>
 
         <!-- 5-Step Course Roadmap (Click any chip to jump) -->
         <div class="roadmap" aria-label="5-Step Course Roadmap">
@@ -960,6 +960,17 @@
           <span class="note-label">Three Migration Catches</span>
           1) Repo-level <code>CLAUDE.md</code> is not natively read (mirror or rename to <code>AGENTS.md</code>). 2) Migrated MCP plugins with <code>${VAR}</code> placeholders start disabled until filled in. 3) <code>~/.claude/settings.json</code> hooks/permissions and legacy HTTP+SSE MCP servers are skipped intentionally.
         </div>
+
+        <h3>Running Project: Start From a Real Skill</h3>
+        <p>A real Antigravity skill is more than a saved prompt. It bundles <code>SKILL.md</code>, reference docs, deterministic scripts, and reusable assets under <code>~/.gemini/config/skills/&lt;name&gt;/</code> and exposes <code>/&lt;name&gt;</code> as a slash command. In Steps 2 through 5 we turn our <code>youtube-thumbnail</code> skill into a local web app (<strong>Thumbnail Studio</strong>), QA it in <code>/browser</code>, scale it with <code>/swarm</code> and <code>/run-workflow</code>, and feed lessons back with <code>/learn</code>.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Real Skill Bundle Layout</span><button class="copy-btn">Copy</button></div>
+          <pre><code>~/.gemini/config/skills/youtube-thumbnail/
+├── SKILL.md               # Playbook + slash command (/youtube-thumbnail)
+├── references/            # style-guide.md &amp; inspiration-notes.md
+├── scripts/               # render.sh (4K + 320px proof) &amp; qc_layout.py (DOM + silhouette QC)
+└── resources/             # 4K portrait cutouts, cutout-silhouettes.json, plates, verified logos</code></pre>
+        </div>
       </section>
 
       <!-- SECTION 5 -->
@@ -1083,7 +1094,7 @@
       <section id="s6">
         <span class="sec-num">06 / VOICE</span>
         <h2>Voice Dictation &amp; Gemini Live Voice Mode</h2>
-        <p>Antigravity has <strong>two distinct voice modes</strong> — use Dictation at your desk and Live Voice when you want a real two-way spoken call.</p>
+        <p>Antigravity has <strong>two distinct voice modes</strong>: use Dictation at your desk and Live Voice when you want a real two-way spoken call.</p>
         <div class="grid-2">
           <div class="card do">
             <h4>1. Voice Dictation (At Your Desk)</h4>
@@ -1134,7 +1145,8 @@
               <tr><td><code>/teamwork</code></td><td>Scoping interview + autonomous milestone team (Sentinel, Project Orchestrator, Critic, Success Auditor)</td><td>Multi-hour or multi-day repo migrations</td><td><span class="tag tag-paid">Paid · App, CLI</span></td></tr>
               <tr><td><code>/goal</code></td><td>Goal stop hook intercepting premature stops to audit deliverables against real build/test output</td><td>Overnight runs needing verified completion</td><td><span class="tag tag-free">All · App, CLI</span></td></tr>
               <tr><td><code>/schedule</code></td><td>One-shot timer or recurring cron wake-up inside current thread</td><td>Polling long jobs or in-thread recurring checks</td><td><span class="tag tag-free">All · App, CLI</span></td></tr>
-              <tr><td><code>/automation</code></td><td>Interactive wizard for standing daily/weekly background tasks</td><td>Email digests, daily PR triage outside one chat</td><td><span class="tag tag-free">All · App</span></td></tr>
+              <tr><td><code>/automation</code></td><td>Interactive wizard for standing daily/weekly background tasks</td><td>Email digests, daily PR triage outside one chat</td><td><span class="tag tag-free">All · App, Remote</span></td></tr>
+              <tr><td><code>/env-setup</code></td><td>Inspects attached repos in Remote Agents and writes <code>.agents/environment.json</code> or <code>env-setup.sh</code></td><td>Repeatable cloud Remote Agent environments</td><td><span class="tag tag-paid">Paid · Remote</span></td></tr>
               <tr><td><code>/generative_ui</code></td><td>Generates an interactive sandboxed HTML/SVG diagram inline or side panel</td><td>Explaining architecture or visualizing data</td><td><span class="tag tag-free">All · App</span></td></tr>
               <tr><td><code>/compact</code></td><td>Summarizes thread into a clean checkpoint to free context window</td><td>Long sessions before the next build phase</td><td><span class="tag tag-free">All · App, CLI</span></td></tr>
               <tr><td><code>/learn</code></td><td>Reviews session corrections and drafts <code>learning_proposal.md</code></td><td>Persisting fixes into <code>AGENTS.md</code> or a skill</td><td><span class="tag tag-free">All · App, CLI</span></td></tr>
@@ -1265,7 +1277,7 @@
               <li><strong>Versus an official API:</strong> Always use an API when one exists (YouTube descriptions have an API; <strong>pinned comments do not</strong>).</li>
               <li><strong>Versus Playwright scripts:</strong> No brittle CSS selectors to maintain; a Gemini Flash browser agent adapts to minor UI changes live.</li>
               <li><strong>App personal accounts (<code>v2.30+</code>):</strong> <code>/browser</code> (and plain-language prompts) drives Antigravity's built-in side-panel browser: fastest, zero setup, parallel tabs, persistent login profile, and inspects console errors and sanitized network logs. To use your existing Chrome tabs or Lighthouse/heap snapshots/<code>evaluate_script</code>, wire <code>chrome-devtools-mcp --autoConnect</code> and delegate to a Flash subagent <strong>without</strong> <code>/browser</code>.</li>
-              <li><strong>Antigravity CLI (<code>agy</code>) &amp; App enterprise:</strong> <code>/browser</code> automatically attaches to local Chrome (<code>v144+</code>) via Chrome DevTools MCP once remote debugging is enabled — no manual <code>mcp_config.json</code> needed.</li>
+              <li><strong>Antigravity CLI (<code>agy</code>) &amp; App enterprise:</strong> <code>/browser</code> automatically attaches to local Chrome (<code>v144+</code>) via Chrome DevTools MCP once remote debugging is enabled, with no manual <code>mcp_config.json</code> needed.</li>
             </ul>
           </div>
           <div class="tab-panel" id="b-setup">
@@ -1465,7 +1477,7 @@ Build real AI software and systems with coding agents: https://aiengineer.co</co
         </div>
 
         <h3>Cross-Project Setup (Avoid the Mega-Project Trap)</h3>
-        <p>Do <strong>not</strong> dump N unrelated repos into one Multi-Folder Project (causes <code>AGENTS.md</code> rule bleed into the 20K budget and noisy worktrees). Keep <strong>one Project per repo</strong>, share skills via <code>~/.gemini/config/skills.json</code>, and dispatch sidebar worker threads into other repos using Antigravity's built-in <code>conversations</code> skill (<code>ConversationService</code> API — the agent resolves <code>projectId</code> and may prompt once to run <code>curl</code> outside the sandbox).</p>
+        <p>Do <strong>not</strong> dump N unrelated repos into one Multi-Folder Project (causes <code>AGENTS.md</code> rule bleed into the 20K budget and noisy worktrees). Keep <strong>one Project per repo</strong>, share skills via <code>~/.gemini/config/skills.json</code>, and dispatch sidebar worker threads into other repos using Antigravity's built-in <code>conversations</code> skill (<code>ConversationService</code> API; the agent resolves <code>projectId</code> and may prompt once to run <code>curl</code> outside the sandbox).</p>
         <div class="code-block">
           <div class="code-header"><span>04-multi-project-config/skills.json</span><button class="copy-btn">Copy</button></div>
           <pre><code>{
@@ -1795,35 +1807,51 @@ for issue, r in zip(issues, results):
 
       <!-- SECTION 15 -->
       <section id="s15">
-        <span class="sec-num">15 / AUTOMATIONS, REMOTE &amp; CLI</span>
-        <h2>Automations, Phone Remote Control, Sidecars &amp; CLI (<code>agy</code>)</h2>
+        <span class="sec-num">15 / AUTOMATIONS, REMOTE AGENTS &amp; CLI</span>
+        <h2>Automations, Remote Agents, Remote Control &amp; CLI (<code>agy</code>)</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Where It Runs</th><th>Mac Required?</th><th>Workspace &amp; Best For</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Remote Agents</strong></td><td>Isolated Google-managed cloud sandbox (Pro/Ultra personal)</td><td><strong>No</strong> (works with laptop closed)</td><td>GitHub repos (OAuth), Drive files, uploads (8 MiB/file at <code>/home/antigravity/upload</code>); async tasks, cloud <code>/swarm</code>, cloud Automations, cloud browser &amp; live previews</td></tr>
+              <tr><td><strong>Remote Control</strong></td><td>Your local Mac / workstation</td><td>Yes (must stay awake)</td><td>Local repos, uncommitted checkouts, worktrees, and local toolchains steered from Phone PWA (<code>antigravity.google.com</code>)</td></tr>
+              <tr><td><strong>Connect over SSH</strong></td><td>Your own 64-bit Linux host</td><td>Linux host online</td><td>Existing remote Linux dev servers opened directly in the App (no macOS host)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="grid-2">
-          <div class="card">
-            <h4>Automations, Phone PWA &amp; Sidecars</h4>
+          <div class="card do">
+            <h4>Remote Agents Deep Dive (<a href="https://antigravity.google/docs/remote-agents/" target="_blank" rel="noopener" style="color: var(--lime); text-decoration: none;">Docs ↗</a>)</h4>
             <ul>
-              <li><strong><code>/automation</code> (App):</strong> Turn any repeatable task into a standing weekly/daily job. Pick a cheaper model like Hydrogen or Neon Medium, pin timezones via <code>CRON_TZ=&lt;zone&gt;</code>, and note new automations start <strong>Paused</strong> until enabled.</li>
-              <li><strong>Phone PWA:</strong> Open <code>antigravity.google.com</code> -&gt; <strong>Share -&gt; Add to Home Screen</strong> for a persistent view of every active conversation.</li>
-              <li><strong>Remote Control (Mac awake):</strong> <code>Settings -&gt; Application -&gt; Enable Remote Control</code> or CLI <code>agy remote-control start --name "my-mac"</code>.</li>
-              <li><strong>Remote Agents (Mac closed, Pro/Ultra):</strong> Runs your selected supported cloud model on GitHub repos, Drive files, and uploaded files (up to 8 MiB/file).</li>
-              <li><strong>SSH hosts:</strong> 64-bit Linux only (no macOS host).</li>
-              <li><strong>Sidecars (App only):</strong> Background daemons in <code>~/.gemini/config/sidecars/&lt;id&gt;/sidecar.json</code> (enabled in <code>~/.gemini/config/config.json</code>) triggering <code>agentapi new-conversation</code> with a <code>projectId</code>.</li>
+              <li><strong>Switch runtime anywhere:</strong> Flip composer from <strong>This Computer</strong> to <strong>Remote</strong> in the App, open <code>antigravity.google.com</code> on web/phone, or run <code>agy --remote-agent</code> in CLI (<code>v1.4.12+</code>).</li>
+              <li><strong>Setup scripts &amp; <code>/env-setup</code>:</strong> Run <code>/env-setup</code> in a remote chat to generate <code>.agents/environment.json</code> (<code>install</code> + background <code>terminals</code>) via PR or save <code>/home/antigravity/env-setup.sh</code>.</li>
+              <li><strong>Network Secrets (proxy-injected):</strong> Never exposed inside the sandbox. Google's proxy injects Bearer tokens, headers, cookies, or query params only on requests to allowlisted hosts. Use Environment Variables only when code needs shell env vars.</li>
+              <li><strong>Full cloud workspace:</strong> Cloud browser use (watch live on desktop web), live localhost previews, interactive terminal, Git Review/commit/push, cloud <code>/swarm</code>, cloud Automations, repo <code>AGENTS.md</code> / <code>.agents/skills</code>, and uploaded personal skills (up to 2 MiB / 100 files).</li>
+              <li><strong>Catches:</strong> Default preset is <strong>Turbo</strong> (<code>Auto</code> not yet supported on Remote Agents); private GitHub repos in one project must share one owner/org; CLI <code>--remote-agent</code> does not yet support <code>--print</code>, <code>/diff</code>, <code>/btw</code>, <code>/fork</code>, voice, or local-only MCPs.</li>
             </ul>
           </div>
           <div class="card">
-            <h4>Antigravity CLI (<code>agy</code>)</h4>
+            <h4>Automations, Sidecars &amp; CLI (<code>agy</code>)</h4>
             <ul>
-              <li>Exact same core engine as App; shares plugins, skills, rules, hooks, and MCP servers via <code>~/.gemini/config/</code> (CLI stores its own permission rules in <code>~/.gemini/antigravity-cli/settings.json</code>).</li>
-              <li>Import a copy of desktop App conversations into the CLI via <code>/resume</code> -&gt; <strong>Other</strong> tab -&gt; <code>Y</code>.</li>
-              <li>Headless <code>agy -p</code> works on all plans incl. Free (Hydrogen), with Neon/Orchestrator on Pro/Ultra and <code>--output-format json|stream-json</code> + <code>--json-schema</code>.</li>
+              <li><strong><code>/automation</code>:</strong> Turn repeatable jobs into standing schedules (local or cloud Remote Agents). Pick Hydrogen or Neon Medium, pin <code>CRON_TZ=&lt;zone&gt;</code>; new schedules start <strong>Paused</strong>.</li>
+              <li><strong>Sidecars (App only):</strong> Local background daemons in <code>~/.gemini/config/sidecars/&lt;id&gt;/sidecar.json</code> triggering <code>agentapi new-conversation</code> from cron, webhooks, or file watchers.</li>
+              <li><strong>CLI (<code>agy</code>):</strong> Exact same engine as App; shares <code>~/.gemini/config/</code> (CLI permissions live in <code>~/.gemini/antigravity-cli/settings.json</code>). Import App threads via <code>/resume</code> -&gt; <strong>Other</strong> -&gt; <code>Y</code>.</li>
+              <li><strong>Headless <code>agy -p</code>:</strong> Works on all plans incl. Free (Hydrogen), with Neon/Orchestrator on Pro/Ultra and <code>--output-format json|stream-json</code> + <code>--json-schema</code>.</li>
             </ul>
           </div>
         </div>
         <div class="code-block">
-          <div class="code-header"><span>Headless CLI &amp; Remote Control</span><button class="copy-btn">Copy</button></div>
+          <div class="code-header"><span>Headless CLI, Remote Agents &amp; Remote Control</span><button class="copy-btn">Copy</button></div>
           <pre><code># Headless one-shot (Free with Hydrogen; Neon/Orchestrator on Pro/Ultra)
 agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestrator (Neon)"
 
-# Start Remote Control for your phone PWA
+# Start or resume a cloud Remote Agent (CLI 1.4.12+, personal Pro/Ultra)
+agy --remote-agent --new-project
+agy --remote-agent -c
+
+# Start Remote Control to drive your awake Mac from your phone PWA
 agy remote-control start --name "my-mac"</code></pre>
         </div>
       </section>
@@ -1899,7 +1927,7 @@ if __name__ == "__main__":
               <li>Built-in parallel Flash <code>/browser</code> (with native video watching) + 30-second live Chrome <code>--autoConnect</code>.</li>
               <li>Free <code>/run-workflow</code> Python orchestration and free <code>/swarm</code> board (especially adversarial plan review).</li>
               <li>Claude Sonnet 5.5 and Opus 5.5 included inside the same paid plan.</li>
-              <li>Cross-project sidebar worker threads via <code>ConversationService</code> and persistent Phone Remote Control.</li>
+              <li>Cross-project sidebar worker threads via <code>ConversationService</code>, Phone Remote Control, and cloud <strong>Remote Agents</strong> (with proxy-injected Network Secrets, cloud browser, and cloud <code>/swarm</code>).</li>
             </ul>
           </div>
           <div class="card dont">
@@ -1916,7 +1944,7 @@ if __name__ == "__main__":
 
         <div class="quote-slab">
           <blockquote>“You do not have to pick one.”</blockquote>
-          <p class="quote-meta">Use Antigravity as your multi-agent workbench for Voice, browser verification, Swarm plan reviews, and Python review loops — or stay in Claude Code and call <code>agy -p</code> whenever you want Gemini 4 Neon.</p>
+          <p class="quote-meta">Use Antigravity as your multi-agent workbench for Voice, browser verification, Swarm plan reviews, and Python review loops, or stay in Claude Code and call <code>agy -p</code> whenever you want Gemini 4 Neon.</p>
         </div>
       </section>
 

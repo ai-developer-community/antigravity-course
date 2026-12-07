@@ -1,4 +1,4 @@
-# The best Google Antigravity course in the world (100% FREE)
+# The Best Antigravity Course in the World
 
 Companion guide for the video: **"Is Google Antigravity actually worth learning if you already use Claude Code, and how do you use all of it properly?"**
 
@@ -9,19 +9,17 @@ Companion guide for the video: **"Is Google Antigravity actually worth learning 
 
 ---
 
-## YouTube Introduction (Read-Aloud, ~30s / 121 words)
+## YouTube Introduction (Read-Aloud, ~31s / 125 words)
 
 > **First shot:** Full-screen `course-guide.html` 5-Step Course Roadmap, then cut to the Antigravity App.
 >
-> This video is a full course on Google Antigravity. By the end, you'll be able to set it up properly, build and test real features with it, and decide whether it belongs in your workflow.
+> This video is a full course on Google Antigravity. By the end, you'll know how to set it up, build and test real apps, and decide whether it belongs in your workflow.
 >
 > If you use Claude Code or Codex, Antigravity is Google's coding agent for desktop and CLI, with Gemini 4 Neon and Claude models in one plan.
 >
-> We'll cover everything you need to know in five steps: from installation and voice planning, to building and browser testing, to scaling up with swarms, Python workflows, and background automations.
+> We'll cover everything you need to know in five steps on one real project: starting with a thumbnail skill, turning it into a local app, testing it in the browser, scaling with swarms and Python workflows, and automating with rules and the CLI.
 >
-> I'll demo everything on my own repos and finish with an honest comparison against Claude Code.
->
-> All of the resources are free in the description below. So, let's get into it.
+> I'll finish with an honest comparison against Claude Code. All of the resources are free in the description below. So, let's get into it.
 
 ---
 
@@ -46,8 +44,8 @@ Google Antigravity is one shared agent runtime exposed across desktop App, CLI (
 ```mermaid
 flowchart LR
     Config["~/.gemini/config/ (Plugins, Skills, Rules, Hooks, MCP, Custom Agents)"]
-    App["Antigravity App (Desktop Command Center — primary focus)"]
-    CLI["Antigravity CLI (agy + headless -p — primary focus)"]
+    App["Antigravity App (Desktop Command Center, primary focus)"]
+    CLI["Antigravity CLI (agy + headless -p, primary focus)"]
     Other["Also available: IDE Extensions & Antigravity IDE"]
     SDK["Python SDK (google-antigravity, configured in code)"]
 
@@ -89,7 +87,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 | **Google Workspace (`you@company.com`)** | Tiny Starter Quota only | Limited | Paid Workspace + Gemini does **not** include Pro/Ultra |
 | **Pay As You Go (GCP) / Gemini Enterprise** | Frontier Gemini + Enterprise models | Per-token / seat license | Google Cloud Terms, telemetry always off |
 
-**Fix for Workspace users:** Sign in with a personal `@gmail.com` on paid Pro/Ultra (turn off telemetry in `Settings -> Account`), connect Workspace via **Pay As You Go** on a GCP project, or use **Gemini Enterprise**.
+**Fix for Workspace users:** Sign in with a personal `@gmail.com` on paid Pro/Ultra (turn off telemetry in `Settings -> Account`), connect Workspace via **Pay As You Go** on a GCP project, or use **Gemini Enterprise**. If you already pay for a personal **Google AI Pro** subscription, Antigravity Pro is already included.
 
 ---
 
@@ -133,6 +131,18 @@ Do these four setup wins on day one before starting real work:
 - **Switch sidebar to "Group by Status":** Once you have 5+ projects and dozens of chats, click **View Options** in the sidebar and change from *Group by Project* to **Group by Status**. Running, waiting-for-approval, and most recently active threads immediately float to the top so you stop hunting through folders.
 - **Connect Marketplace plugins immediately:** Open **Customizations** and link your daily stack: Google Workspace (Gmail, Calendar, Drive, Docs) plus Linear, Figma, or Cloudflare. Plugins use one-click OAuth or guided credential setup and sync automatically between App and CLI (Gmail pauses for human confirmation before sending).
 - **Keep long runs alive:** Under `Settings -> App`, enable **Keep computer awake** and **Run in background** so `/swarm`, `/goal`, and scheduled Automations keep running if your Mac idles.
+- **Running project (start with a real Skill before building an app):** A real Antigravity skill is more than a saved prompt. It bundles instructions, references, deterministic scripts, and reusable assets in one folder under `~/.gemini/config/skills/<name>/` (or `.agents/skills/<name>/` per repo) and automatically exposes `/<name>` as a slash command:
+
+```text
+~/.gemini/config/skills/youtube-thumbnail/
+├── SKILL.md               # Playbook + slash command (/youtube-thumbnail)
+├── references/            # style-guide.md & inspiration-notes.md
+├── scripts/               # render.sh (4K + 320px feed proof) & qc_layout.py (DOM + silhouette QC)
+└── resources/             # 4K portrait cutouts, cutout-silhouettes.json, plates, verified logos
+```
+
+  Encoding every taste and layout correction (no mixed-case headlines, no off-brand yellow, `>= 145px` display font, zero logo-on-face overlap, 4K `<2MB` YouTube exports) turned generic V1 thumbnails into repeatable V13 4K exports. In Steps 2 through 5 we turn this exact skill into a local web app (**Thumbnail Studio**), verify its QC gate in `/browser`, scale it with `/swarm` and `/run-workflow`, and feed new lessons back with `/learn`.
+
 - **Migrate your Claude Code setup in one prompt:**
 
 ```text
@@ -179,7 +189,7 @@ flowchart TD
 
 ## 6. Voice Dictation & Gemini Live Voice Mode
 
-Antigravity has **two distinct voice features** — use the right one for your desk setup:
+Antigravity has **two distinct voice features**; use the right one for your desk setup:
 
 - **Voice Dictation (at your desk):** Click the mic icon (`Ctrl + M` in App, `F5` or `/record` in CLI) to stream cleaned-up speech-to-text directly into the prompt box. Built-in cleanup automatically strips fillers and self-corrections so you can read text replies and speak rapid feedback.
 - **Gemini Live Voice Mode (hands-free two-way call):** Click **Start Voice mode** in the App (sound-bar button in an empty message box), or press **`F6`** / run `/voice live` in the CLI.
@@ -227,7 +237,8 @@ Type `/` in the App or CLI prompt box to browse every built-in command plus any 
 | **`/teamwork`** | Runs a scoping interview, then launches an autonomous milestone team (`Sentinel`, `Project Orchestrator`, `Critic`, `Success Auditor`) in `~/teamwork_projects/` | Long-horizon multi-hour or multi-day migrations and deep research | Paid plans (App, CLI) |
 | **`/goal`** | Activates a goal stop hook that intercepts premature stops and prompts the agent to audit deliverables against real build/test output | Overnight or long-running tasks where you want verified completion | All plans (App, CLI) |
 | **`/schedule`** | Sets a one-shot timer or recurring cron wake-up inside the current conversation | Polling a long job or running a recurring check in-thread | All plans (App, CLI) |
-| **`/automation`** | Interactive guide to set up a recurring background task managed in the Automations tab | Standing daily/weekly jobs (email digest, PR triage) outside a single thread | All plans (App) |
+| **`/automation`** | Interactive guide to set up a recurring background task managed in the Automations tab | Standing daily/weekly jobs (email digest, PR triage) outside a single thread | All plans (App, Remote Agents) |
+| **`/env-setup`** | Inspects attached repos in a cloud Remote Agent and writes `.agents/environment.json` (via PR) or `/home/antigravity/env-setup.sh` | Bootstrapping repeatable cloud Remote Agent environments | Paid Pro/Ultra (Remote Agents) |
 | **`/generative_ui`** | Builds an interactive sandboxed HTML/SVG diagram, chart, or explainer inline or in the side panel | Explaining architecture, visualizing data, or walking through a system | All plans (App) |
 | **`/compact`** | Summarizes the conversation into a checkpoint to free up context window space | Long threads before starting the next implementation phase | All plans (App, CLI) |
 | **`/learn`** | Reviews your corrections in the session and drafts `learning_proposal.md` before updating rules or skills | Turning a mistake or setup discovery into permanent repo memory | All plans (App, CLI) |
@@ -271,7 +282,7 @@ CLI (`agy`) power keys: `Shift + Tab` (cycle modes), `Alt + J` (jump to subagent
 ## 9. Orchestrator & `/btw` Side Questions
 
 ### Orchestrator (Planner + Executor in One Turn)
-Configure under `Settings -> Models -> Orchestrator Settings` (paid Pro/Ultra local conversations; Enterprise is fixed to Carbon High + Hydrogen High). Planner can be `Gemini 4 Neon`, `Carbon`, or `Claude Opus 5.5`; Executor can be `Gemini 4 Hydrogen`, `Neon`, or `Claude Sonnet 5.5` — saving tokens by letting a frontier planner hand routine edits to a cheaper executor:
+Configure under `Settings -> Models -> Orchestrator Settings` (paid Pro/Ultra local conversations; Enterprise is fixed to Carbon High + Hydrogen High). Planner can be `Gemini 4 Neon`, `Carbon`, or `Claude Opus 5.5`; Executor can be `Gemini 4 Hydrogen`, `Neon`, or `Claude Sonnet 5.5`, saving tokens by letting a frontier planner hand routine edits to a cheaper executor:
 
 ```mermaid
 sequenceDiagram
@@ -310,7 +321,7 @@ sequenceDiagram
 - **Multimodal video watching superpower:** Unlike screenshot-only browser tools, Gemini natively understands video. You can link a tweet, Loom, or product demo and tell `/browser` to open and **watch the actual video** to analyze motion, pacing, or UI behavior.
 - **Built-in `/browser` vs Live Chrome MCP (App vs CLI):**
   - On **Antigravity App personal accounts (`v2.30.0+`)**, `/browser` (and plain-language browser prompts) drives Antigravity's built-in side-panel browser: zero setup, fastest, parallel tabs, persistent login profile, and inspects console errors and sanitized network logs. To use your existing Chrome tabs or Lighthouse/heap snapshots/throttling/`evaluate_script`, add `chrome-devtools-mcp --autoConnect` and ask a **Flash subagent without `/browser`**.
-  - In **Antigravity CLI (`agy`)** (and App business/enterprise accounts), `/browser` **automatically** launches Chrome DevTools MCP against local Chrome (`v144+`) once remote debugging is enabled — no manual `mcp_config.json` required.
+  - In **Antigravity CLI (`agy`)** (and App business/enterprise accounts), `/browser` **automatically** launches Chrome DevTools MCP against local Chrome (`v144+`) once remote debugging is enabled, with no manual `mcp_config.json` required.
 
 **When not to use either:** Skip browser automation whenever a REST/GraphQL API or CLI exists, when you only need static docs (`search_web` or `curl` is faster and cheaper), or when you need OS-level desktop control outside the browser and workspace files (not supported).
 
@@ -340,8 +351,8 @@ sequenceDiagram
 # 1. Local app QA stress test + intentional failure + self-recovery (localhost)
 /browser Open http://localhost:8765 and run a full visual QA pass:
 1. On the first card, clear the Text input, type "Mixed Case Test", and click Re-render to verify the style-guide QC gate rejects mixed case and displays a red QC FAIL error box.
-2. Read the error message, fix the Text input to "FULL COURSE", click Re-render, and wait for the green QC PASS badge and updated preview image.
-3. On the second card, change Text to "WORTH IT?" and click Re-render. On the third card, change Text to "ZERO HYPE" and click Re-render.
+2. Read the error message, fix the Text input to "WORTH IT?", click Re-render, and wait for the green QC PASS badge and updated preview image.
+3. On the second card, change Text to "ZERO HYPE" and click Re-render. On the third card, change Text to "SWITCH?" and click Re-render.
 4. Click "320px Feed Card" in the header so all 3 cards shrink to YouTube feed size, visually compare readability across all 3, and pick the clearest one.
 5. Switch back to "16:9 Full", click Save on your winning card, click the "Saved" filter button to verify only the saved card appears, and take a final screenshot.
 
@@ -434,7 +445,7 @@ flowchart LR
 /swarm Find why our app startup is slow. Spawn three read-only investigators for imports, config loading, and database init, cross-check findings on the board, and return a ranked fix list.
 ```
 
-> **Real-world payoff of Swarm plan review:** Running `/swarm` over a design plan in a real Go repo caught 7 critical blockers before implementation even started — including a secret-exfiltration violation in webhook notifications, a trust-boundary bug on untrusted runners, and a false "no DB migration needed" assumption disproved against the actual SQLite/Postgres schema. Plan review is the ideal `/swarm` demo because it is 100% read-only, free, and benefits directly from specialists challenging each other on one shared board.
+> **Real-world payoff of Swarm plan review:** Running `/swarm` over a design plan in a real Go repo caught 7 critical blockers before implementation even started, including a secret-exfiltration violation in webhook notifications, a trust-boundary bug on untrusted runners, and a false "no DB migration needed" assumption disproved against the actual SQLite/Postgres schema. Plan review is the ideal `/swarm` demo because it is 100% read-only, free, and benefits directly from specialists challenging each other on one shared board.
 
 ### Cross-Project Coordinator (Avoid the Mega-Project Trap)
 Do **not** dump N unrelated repos into one Multi-Folder Project (it causes `AGENTS.md` rule bleed into the 20K budget, noisy worktrees across every repo, and wider permission blast radius). Reserve Multi-Folder Projects for 2 to 3 tightly coupled repos (e.g. frontend + backend).
@@ -454,7 +465,7 @@ flowchart LR
 
 - Keep **one Antigravity Project per repo**.
 - Share reusable skills via [`04-multi-project-config/skills.json`](04-multi-project-config/skills.json) in `~/.gemini/config/skills.json`.
-- Talk to one master thread and dispatch sidebar worker threads into other projects using Antigravity's built-in `conversations` skill (`ConversationService` API — the agent resolves `projectId` via existing threads and may ask once to run `curl` outside the sandbox):
+- Talk to one master thread and dispatch sidebar worker threads into other projects using Antigravity's built-in `conversations` skill (`ConversationService` API; the agent resolves `projectId` via existing threads and may ask once to run `curl` outside the sandbox):
   ```text
   Open a new thread in the sidebar in my <other-project> to audit open TODOs and summarize them, using flash.
   ```
@@ -540,11 +551,39 @@ Run the three ready-to-use workflows in this repo:
 - Pick a cost-effective model like **Hydrogen** or **Neon Medium** per automation, pin timezones with `CRON_TZ=<zone>`, and note that new automations start **Paused** in the Automations tab until you review and enable them.
 - Backed locally by **Sidecars** (`~/.gemini/config/sidecars/<id>/sidecar.json`, App only, enabled in `~/.gemini/config/config.json`) that can trigger `agentapi new-conversation` with a `projectId` from cron, webhooks, or file watchers.
 
-### Phone access & remote execution
-- **Phone PWA:** Open `antigravity.google.com` on your phone -> **Share -> Add to Home Screen** (push notifications and persistent view of every active conversation).
-  - **Remote Control (Mac awake):** Drives your Mac's local repos (`Settings -> Application -> Enable Remote Control`, or CLI `/remote-control` / `agy remote-control start --name "my-mac"`).
-  - **Remote Agents (Mac closed, Pro/Ultra):** Runs your selected supported cloud model in Google's cloud attached to GitHub repos, Drive files, and uploaded files (up to 8 MiB/file).
-  - **Connect over SSH (`v2.33.0`):** Auto-installs on 64-bit **Linux** hosts (not macOS).
+### Remote Agents vs Remote Control vs Connect over SSH
+Official docs: [antigravity.google/docs/remote-agents](https://antigravity.google/docs/remote-agents/)
+
+Antigravity gives you three ways to run agents away from your desk. Pick based on where your files and toolchains live:
+
+| Dimension | Remote Agents (Cloud) | Remote Control (Your Mac) | Connect over SSH |
+|---|---|---|---|
+| **Where it runs** | Isolated, Google-managed cloud sandbox | Your own desktop workstation | Your own 64-bit Linux host over OpenSSH |
+| **Laptop required?** | **No** (keeps running with Mac closed or offline) | Yes (host must stay powered on and online) | Linux host must stay online |
+| **Workspace & files** | Attached GitHub repos (OAuth), Google Drive files, uploaded files (`<= 8 MiB/file`, `50 files / 100 MiB` per project, `2 GiB` account total at `/home/antigravity/upload`) | Local filesystem folders, local toolchains, Git worktrees | Remote Linux filesystem |
+| **Eligibility** | Personal Google Account on **Google AI Pro** or **Ultra** (rolling out gradually; not Free, Plus, or Workspace/Cloud business accounts) | Local App or CLI (`agy remote-control start`) | Antigravity App (`v2.33.0+`) |
+| **Best for** | Async repo tasks, mobile workflows, cloud `/swarm`, scheduled cloud Automations | Tasks needing local hardware, local dev servers, or uncommitted checkouts | Existing Linux dev boxes |
+
+**Key Remote Agents capabilities worth knowing:**
+- **Launch anywhere, continue anywhere:** Start from `antigravity.google.com` (Phone PWA via **Share -> Add to Home Screen**), the desktop App (switch composer runtime from **This Computer** to **Remote**, or **Clone from This Computer** for GitHub repos), or CLI (`agy --remote-agent`, CLI `1.4.12+`).
+- **Environment setup (`.agents/environment.json` & `/env-setup`):** Each new remote conversation starts in a fresh sandbox. Run **`/env-setup`** in any remote chat to inspect attached repos, verify install commands, and either open a PR adding `<repo>/.agents/environment.json` (`{"install": "...", "terminals": [{"name": "...", "command": "..."}]}`) or save a per-project `/home/antigravity/env-setup.sh`.
+- **Network secrets vs Environment variables (huge security win):**
+  - **Network secrets (`+ Add secret`):** Never exposed inside the sandbox. Google's outbound proxy injects the secret only on HTTP requests to your allowlisted hosts (Bearer token, custom header, Basic auth, cookie, or query param). Use these for API keys and tokens so prompt injection cannot read or exfiltrate them.
+  - **Environment variables (`+ Add variable`):** Standard shell `KEY=VALUE` variables (with `.env` paste support) readable by code inside the sandbox.
+- **Full cloud dev workspace:** Includes built-in **cloud browser use** (watch live on desktop web at `antigravity.google.com`), **live localhost app previews** (desktop web), interactive cloud terminal, Git Review/commit/push, cloud **Automations** (runs even with your Mac closed), and cloud **`/swarm`**.
+- **Rules, skills & plugins in the cloud:** Automatically loads repo `AGENTS.md`, `GEMINI.md`, `.agents/skills/`, and uploaded personal skills (up to `2 MiB` / `100 files` under `Customizations -> Skills -> + Add Skill`), plus Marketplace plugins (GitHub, Google Workspace, partner tools). Private GitHub repos in one project must belong to the same user or org owner.
+- **Permissions & current limitations:** Default remote preset is **`Always proceed (Turbo)`** inside the isolated cloud sandbox; **`Auto`** is not available on Remote Agents yet. In CLI `--remote-agent` sessions, `--print`, `GEMINI_API_KEY`, `/diff`, `/fork`, `/rewind`, `/btw`, `/codesearch`, voice mode, local `!` commands, and local-only MCPs/skills are not supported yet.
+
+```bash
+# Start or continue a cloud Remote Agent from the CLI (v1.4.12+)
+agy --remote-agent
+agy --remote-agent --project="My project"
+agy --remote-agent --new-project
+agy --remote-agent -c
+
+# Or drive your awake Mac from your phone PWA via Remote Control
+agy remote-control start --name "my-mac"
+```
 
 ### Antigravity CLI (`agy`)
 Official repo: [github.com/google-antigravity/antigravity-cli](https://github.com/google-antigravity/antigravity-cli)
@@ -584,7 +623,7 @@ agy -p "Summarize uncommitted git changes and flag any risks" --model "Orchestra
 - Built-in parallel Flash `/browser` (with native video watching) + 30-second live Chrome `--autoConnect`
 - Free `/run-workflow` Python orchestration and free `/swarm` board (especially adversarial plan review)
 - Claude Sonnet 5.5 and Opus 5.5 included inside the same paid plan
-- Cross-project sidebar worker threads via `ConversationService` and persistent Phone Remote Control
+- Cross-project sidebar worker threads via `ConversationService`, persistent Phone Remote Control, and cloud **Remote Agents** (with proxy-injected Network Secrets, cloud browser, and cloud `/swarm`)
 
 **Where it still falls short:**
 - Google Workspace billing wall (needs personal `@gmail.com` for Pro/Ultra)
